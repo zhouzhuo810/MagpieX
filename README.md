@@ -1,4 +1,4 @@
-[![](https://jitpack.io/v/zhouzhuo810/MagpieX.svg)](https://jitpack.io/#zhouzhuo810/MagpieX)
+[![](https://jitpack.io/v/com.gitee.zhouzhuo0810/MagpieX.svg)](https://jitpack.io/#com.gitee.zhouzhuo0810/MagpieX)
 [![License](https://img.shields.io/badge/License%20-Apache%202-337ab7.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![MinSdk](https://img.shields.io/badge/MinSDK-17-orange.svg)](https://android-arsenal.com/api?level=17)
 
@@ -21,7 +21,7 @@ allprojects {
 
 
 ```
-    implementation 'com.github.zhouzhuo810:MagpieX:2.1.6'
+    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.6'
 ```
 
 
