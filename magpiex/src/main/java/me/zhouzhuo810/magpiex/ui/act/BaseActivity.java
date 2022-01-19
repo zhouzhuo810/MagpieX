@@ -724,7 +724,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
             fragment = T.newInstance(clazz, bundle);
         }
         fragment.setArguments(bundle);
-        getSupportFragmentManager();
         getSupportFragmentManager().beginTransaction()
             .replace(containerId, fragment)
             .commitNow();
@@ -736,7 +735,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
         if (fragment == null) {
             fragment = T.newInstance(clazz, bundle);
             fragment.setArguments(bundle);
-            getSupportFragmentManager();
             List<androidx.fragment.app.Fragment> fragments = getSupportFragmentManager().getFragments();
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             for (Fragment fgm : fragments) {
@@ -750,7 +748,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
                 .show(fragment)
                 .commitNow();
         } else {
-            getSupportFragmentManager();
             List<Fragment> fragments = getSupportFragmentManager().getFragments();
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             for (Fragment fgm : fragments) {
@@ -772,7 +769,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
         if (fragment == null) {
             fragment = T.newInstance(clazz, bundle);
             fragment.setArguments(bundle);
-            getSupportFragmentManager();
             List<Fragment> fragments = getSupportFragmentManager().getFragments();
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             for (Fragment fgm : fragments) {
@@ -786,7 +782,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
                 .show(fragment)
                 .commitNow();
         } else {
-            getSupportFragmentManager();
             List<Fragment> fragments = getSupportFragmentManager().getFragments();
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             for (Fragment fgm : fragments) {
@@ -805,7 +800,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     @Override
     public <T extends BaseFragment> void hideFragment(T fragment) {
         if (fragment != null) {
-            getSupportFragmentManager();
             getSupportFragmentManager().beginTransaction()
                 .hide(fragment)
                 .commitNow();
@@ -816,7 +810,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     public <T extends BaseFragment> void hideFragmentByClass(Class<T> clazz) {
         T fragment = findFragmentByClazzAsTag(clazz);
         if (fragment != null) {
-            getSupportFragmentManager();
             getSupportFragmentManager().beginTransaction()
                 .hide(fragment)
                 .commitNow();
@@ -827,7 +820,6 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     public void hideFragmentByTag(String tag) {
         Fragment fgm = findFragmentByTag(tag);
         if (fgm != null) {
-            getSupportFragmentManager();
             getSupportFragmentManager().beginTransaction()
                 .hide(fgm)
                 .commitNow();
