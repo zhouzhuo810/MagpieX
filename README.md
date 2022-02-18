@@ -25,7 +25,7 @@ allprojects {
 
 
 ```
-    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.6'
+    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.7'
 ```
 
 
@@ -58,7 +58,7 @@ allprojects {
     //OkHttp打印请求数据
     api 'com.squareup.okhttp3:logging-interceptor:3.12.12'
     //OkHttp进度监听 ProgressManager
-    api 'com.github.JessYanCoding:ProgressManager:v1.5.0'
+    api 'me.jessyan:progressmanager:1.5.0'
     //ToastUtils
     api 'com.github.getActivity:ToastUtils:10.0'
     //ConstraintLayout
@@ -169,123 +169,123 @@ public class MyApplication extends BaseApplication {
 
 #### 工具类简介
 
-- [BaseUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/BaseUtil.java)
+- [BaseUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/BaseUtil.java)
 > 核心工具类，持有 application 对象。
 
-- [SimpleUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/SimpleUtil.java)
+- [SimpleUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/SimpleUtil.java)
 > 常用工具类，包括了屏幕适配和资源获取等相关方法。
 
-- [ApiUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ApiUtil.java)
+- [ApiUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ApiUtil.java)
 > RxJava2+Retrofit2+OkHttp3 Api对象初始化工具.
 
-- [LanguageUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/LanguageUtil.java)
+- [LanguageUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/LanguageUtil.java)
 > 多语言切换工具.
 
-- [KeyboardUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/KeyboardUtil.java)
+- [KeyboardUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/KeyboardUtil.java)
 > 键盘操作工具.
 
-- [ApkUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ApkUtil.java)
+- [ApkUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ApkUtil.java)
 > 安装 APK 工具.
 
-- [BarUtils](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/BarUtils.java)
+- [BarUtils](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/BarUtils.java)
 > 状态栏操作工具类。
 
-- [SpUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/SpUtil.java)
+- [SpUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/SpUtil.java)
 > SharedPreferences 操作工具类。
 
-- [StrUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/StrUtil.java)
+- [StrUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/StrUtil.java)
 > 字符串操作工具类。
 
-- [FileUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/FileUtil.java)
+- [FileUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/FileUtil.java)
 > 文件操作工具类。
 
-- [DateUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/DateUtil.java)
+- [DateUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/DateUtil.java)
 > 日期转换工具类。
 
-- [RxHelper](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/RxHelper.java)
+- [RxHelper](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/RxHelper.java)
 > RxJava 倒计时，轮训，异步任务工具类。
 
-- [CrashUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CrashUtil.java)
+- [CrashUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CrashUtil.java)
 > UncaughtExceptionHandler 异常捕获工具类。
 
-- [CopyUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CopyUtil.java)
+- [CopyUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CopyUtil.java)
 > 剪切板工具类。
 
-- [ImageUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ImageUtil.java)
+- [ImageUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ImageUtil.java)
 > 图片操作工具类。
 
-- [ToastUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ToastUtil.java)
+- [ToastUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ToastUtil.java)
 > 吐司工具类。
 
-- [NoticeUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NoticeUtil.java)
+- [NoticeUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NoticeUtil.java)
 > 通知工具类。
 
-- [NumberUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NumberUtil.java)
+- [NumberUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NumberUtil.java)
 > 数字转换工具类。
 
-- [ColorUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ColorUtil.java)
+- [ColorUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ColorUtil.java)
 > 颜色处理工具类.
 
-- [EditUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/EditUtil.java)
+- [EditUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/EditUtil.java)
 > 输入框相关操作工具类.
 
-- [FontUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/FontUtil.java)
+- [FontUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/FontUtil.java)
 > 设置定义字体.
 
-- [AssetsUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/AssetsUtil.java)
+- [AssetsUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/AssetsUtil.java)
 > Assets 内容转 String 工具.
 
-- [ShellUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ShellUtil.java)
+- [ShellUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ShellUtil.java)
 > Shell 操作工具.
 
-- [NetworkUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NetworkUtil.java)
+- [NetworkUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/NetworkUtil.java)
 > 网络状态工具.
 
-- [CRC16](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CRC16.java)
+- [CRC16](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CRC16.java)
 > CRC16 校验工具类.
 
-- [CollectionUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CollectionUtil.java)
+- [CollectionUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/CollectionUtil.java)
 > 集合操作工具类。
 
-- [ByteUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ByteUtil.java)
+- [ByteUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ByteUtil.java)
 > 字节操作工具类.
 
-- [RandomUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/RandomUtil.java)
+- [RandomUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/RandomUtil.java)
 > 随机数生成工具.
 
-- [PackageUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/PackageUtil.java)
+- [PackageUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/PackageUtil.java)
 > 检查 app 是否安装，获取 app 版本号等。
 
-- [ShareUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ShareUtil.java)
+- [ShareUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/ShareUtil.java)
 > 分享文本和文件的工具类。
 
-- [DrawableUtil](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/DrawableUtil.java)
+- [DrawableUtil](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/utils/DrawableUtil.java)
 > Drawable相关工具类.
 
 #### 框架包含的控件
 
-- [Indicator](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/Indicator.java)
+- [Indicator](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/Indicator.java)
 > ViewPager 顶部导航控件.
 
-- [Indicator2](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/Indicator2.java)
+- [Indicator2](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/Indicator2.java)
 > ViewPager2 顶部导航控件.
 
-- [TabBar](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/TabBar.java)
+- [TabBar](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/TabBar.java)
 > 底部导航控件.
 
-- [TitleBar](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/TitleBar.java)
+- [TitleBar](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/TitleBar.java)
 > 标题栏控件.
 
-- [MarkView](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/MarkView.java)
+- [MarkView](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/MarkView.java)
 > 自定义角标控件.
 
-- [SimpleSpinner](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/SimpleSpinner.java)
+- [SimpleSpinner](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/SimpleSpinner.java)
 > 下拉操作控件。
 
-- [ShineTextView](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/ShineTextView.java)
+- [ShineTextView](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/ShineTextView.java)
 > 多种颜色闪烁的TextView。
 
-- [ScrollListRecyclerView](https://github.com/zhouzhuo810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/ScrollListRecyclerView.java)
+- [ScrollListRecyclerView](https://gitee.com/zhouzhuo0810/MagpieX/blob/master/magpiex/src/main/java/me/zhouzhuo810/magpiex/ui/widget/ScrollListRecyclerView.java)
 > 自动滚动的 RecyclerView。
 
 ### 日志过滤标签说明
