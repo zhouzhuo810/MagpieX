@@ -84,6 +84,14 @@ public class GlideUtil {
         if (ActivityUtil.isDestroy(context) || iv == null) {
             return;
         }
+        if (StrUtil.isEmpty(url)) {
+            if (error != -0) {
+                iv.setImageResource(error);
+            } else {
+                clear(context, iv);
+            }
+            return;
+        }
         RequestBuilder<Drawable> rb = Glide.with(context)
             .load(url)
             .override(width, height)
