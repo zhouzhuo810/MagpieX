@@ -94,4 +94,14 @@ public class GlideUtil {
         }
         rb.into(iv);
     }
+    
+    /**
+     * 清理图片
+     */
+    public static void clear(Context context, ImageView iv) {
+        if (ActivityUtil.isDestroy(context) || iv == null) {
+            return;
+        }
+        Glide.with(context).clear(iv);
+    }
 }
