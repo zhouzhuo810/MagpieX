@@ -18,6 +18,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import me.zhouzhuo810.magpiex.R;
@@ -770,7 +771,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 ll.setOnClickListener(new OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        boolean changed = finalI != currentPosition;
                         setCurrentItem(finalI, true);
+                        if (mOnItemClickListener != null) {
+                            mOnItemClickListener.onItemClick(tv, iv, finalI, changed);
+                        }
                     }
                 });
                 mIndicatorContainer.addView(ll, i, shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
@@ -801,7 +806,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 ll.setOnClickListener(new OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        boolean changed = finalI != currentPosition;
                         setCurrentItem(finalI, true);
+                        if (mOnItemClickListener != null) {
+                            mOnItemClickListener.onItemClick(null, iv, finalI, changed);
+                        }
                     }
                 });
                 if (!shouldExpand) {
@@ -831,7 +840,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 tv.setOnClickListener(new OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        boolean changed = finalI != currentPosition;
                         setCurrentItem(finalI, true);
+                        if (mOnItemClickListener != null) {
+                            mOnItemClickListener.onItemClick(tv, null, finalI, changed);
+                        }
                     }
                 });
                 tv.setPadding(tabPadding, 0, tabPadding, 0);
@@ -967,5 +980,26 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     @Override
     public void onDeselected(int index, int totalCount) {
     
+    }
+    
+    private OnItemClickListener mOnItemClickListener;
+    
+    /**
+     * 设置item点击监听，如无特殊需求，无需调用此方法。
+     */
+    public void setOnItemClickListener(OnItemClickListener onItemClickListener) {
+        mOnItemClickListener = onItemClickListener;
+    }
+    
+    public interface OnItemClickListener {
+        /**
+         * item点击监听
+         *
+         * @param tv       TextView，可能为空
+         * @param iv       ImageView，可能为空
+         * @param position 点击位置
+         * @param changed  位置是否变化
+         */
+        void onItemClick(@Nullable TextView tv, @Nullable ImageView iv, int position, boolean changed);
     }
 }

@@ -1,4 +1,7 @@
 
+> 2.1.8
+> - Indicator 和 Indicator2 添加 setOnItemClickListener 方法，用于重复点击监听；
+
 > 2.1.7
 > - 修改ProgressManager依赖地址；
 

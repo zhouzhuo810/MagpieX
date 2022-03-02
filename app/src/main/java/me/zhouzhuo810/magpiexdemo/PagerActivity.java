@@ -93,7 +93,9 @@ public class PagerActivity extends BaseActivity {
     
     @Override
     public void initEvent() {
-    
+        indicator.setOnItemClickListener((tv, iv, position, changed) -> {
+            ToastUtil.showToast("position=" + position + ", changed=" + changed);
+        });
     }
     
     @Subscribe(threadMode = ThreadMode.MAIN)

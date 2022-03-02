@@ -21,7 +21,7 @@ public class FontUtil {
         try {
             return Typeface.createFromAsset(BaseUtil.getApp().getAssets(), path);
         } catch (Exception e) {
-            return null;
+            return Typeface.DEFAULT;
         }
     }
     
