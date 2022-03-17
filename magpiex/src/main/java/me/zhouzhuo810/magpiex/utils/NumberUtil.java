@@ -18,7 +18,7 @@ public class NumberUtil {
      * @return float
      */
     public static float toFloat(String floatStr) {
-        if (floatStr == null) {
+        if (StrUtil.isEmpty(floatStr)) {
             return 0f;
         }
         try {
@@ -36,7 +36,7 @@ public class NumberUtil {
      * @return double
      */
     public static double toDouble(String doubleStr) {
-        if (doubleStr == null) {
+        if (StrUtil.isEmpty(doubleStr)) {
             return 0;
         }
         try {
@@ -54,7 +54,7 @@ public class NumberUtil {
      * @return int
      */
     public static int toInteger(String intStr) {
-        if (intStr == null) {
+        if (StrUtil.isEmpty(intStr)) {
             return 0;
         }
         try {
@@ -72,7 +72,7 @@ public class NumberUtil {
      * @return long
      */
     public static long toLong(String longStr) {
-        if (longStr == null) {
+        if (StrUtil.isEmpty(longStr)) {
             return 0L;
         }
         try {

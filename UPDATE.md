@@ -1,4 +1,7 @@
 
+> 2.1.9
+> - 优化NumberUtil；
+
 > 2.1.8
 > - Indicator 和 Indicator2 添加 setOnItemClickListener 方法，用于重复点击监听；
 
