@@ -67,7 +67,7 @@
             android:focusable="true"
             android:background="?attr/x_dialog_btn_bg_drawable"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_btn_text_color"
+            android:textColor="?attr/x_dialog_btn_cancel_text_color"
             android:textSize="@dimen/base_dialog_title_text_size"
             tools:text="取消" />
 
@@ -84,7 +84,7 @@
             android:focusable="true"
             android:background="?attr/x_dialog_btn_bg_drawable"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_btn_text_color"
+            android:textColor="?attr/x_dialog_btn_ok_text_color"
             android:textSize="@dimen/base_dialog_title_text_size"
             tools:text="确定" />
     </LinearLayout>

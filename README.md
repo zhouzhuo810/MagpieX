@@ -25,7 +25,7 @@ allprojects {
 
 
 ```
-    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.8'
+    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.9'
 ```
 
 
@@ -311,8 +311,10 @@ public class MyApplication extends BaseApplication {
     <attr name="x_dialog_title_text_color" format="color" />
     <!--  对话框内容文字颜色 -->
     <attr name="x_dialog_content_text_color" format="color" />
-    <!--  对话框按钮文字颜色 -->
-    <attr name="x_dialog_btn_text_color" format="color" />
+    <!--  对话框取消按钮文字颜色 -->
+    <attr name="x_dialog_btn_cancel_text_color" format="color" />
+    <!--  对话框确定按钮文字颜色 -->
+    <attr name="x_dialog_btn_ok_text_color" format="color" />
     <!--  对话框按钮背景资源 -->
     <attr name="x_dialog_btn_bg_drawable" format="reference" />
     <!-- loading 对话框 ios 样式的菊花图标 -->

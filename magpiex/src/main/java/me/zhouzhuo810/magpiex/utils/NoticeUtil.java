@@ -61,7 +61,7 @@ public class NoticeUtil {
             .setDefaults(voice ? Notification.DEFAULT_SOUND : Notification.DEFAULT_ALL)
             .setVibrate(vibrate ? new long[]{200, 200} : null);
         if (intent != null) {
-            b.setContentIntent(PendingIntent.getActivity(BaseUtil.getApp(), RandomUtil.getRandomSixInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT));
+            b.setContentIntent(PendingIntent.getActivity(BaseUtil.getApp(), RandomUtil.getRandomSixInt(), intent, OSUtils.isAndroid12() ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT));
         }
         NotificationManagerCompat nm = NotificationManagerCompat.from(BaseUtil.getApp());
         nm.notify(NOTICE_NORMAL, b.build());
@@ -93,12 +93,12 @@ public class NoticeUtil {
             .setAutoCancel(autoCancel)
             .setOngoing(onGoing)
             .setSmallIcon(smallIcon)
-            .setVibrate(vibrate ? new long[]{200, 200} : null);
+            .setVibrate(vibrate ? new long[]{200, 200} : new long[]{0});
         if (voice) {
             b.setSound(Uri.parse("android.resource://" + BaseUtil.getPackageInfo(BaseUtil.getApp()).packageName + "/" + voiceId));
         }
         if (intent != null) {
-            PendingIntent pi = PendingIntent.getActivity(BaseUtil.getApp(), RandomUtil.getRandomSixInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT);
+            PendingIntent pi = PendingIntent.getActivity(BaseUtil.getApp(), RandomUtil.getRandomSixInt(), intent, OSUtils.isAndroid12() ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
             b.setContentIntent(pi);
         }
         Notification notification = b.build();
@@ -133,10 +133,10 @@ public class NoticeUtil {
             .setProgress(100, progress, false)
             .setOngoing(onGoing)
             .setSmallIcon(smallIcon)
-            .setVibrate(null)
+            .setVibrate(new long[]{0})
             .setSound(null);
         if (intent != null) {
-            PendingIntent pi = PendingIntent.getActivity(BaseUtil.getApp(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+            PendingIntent pi = PendingIntent.getActivity(BaseUtil.getApp(), 0, intent, OSUtils.isAndroid12() ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
             b.setContentIntent(pi);
         }
         NotificationManagerCompat nm = NotificationManagerCompat.from(BaseUtil.getApp());
@@ -182,7 +182,7 @@ public class NoticeUtil {
         intent.putExtra(Cons.NOTICE_URL, realContent);
         intent.putExtra(Cons.NOTICE_TARGET_APP_PACKAGE_NAME, targetAppPackageName);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent pi = PendingIntent.getActivity(context, RandomUtil.getRandomSixInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pi = PendingIntent.getActivity(context, RandomUtil.getRandomSixInt(), intent, OSUtils.isAndroid12() ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
         b.setContentIntent(pi);
         Notification notification = b.build();
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
@@ -219,7 +219,7 @@ public class NoticeUtil {
         intent.putExtra(Cons.NOTICE_ACTION, CopyUrlActivity.NOTICE_ACTION_SHARE);
         intent.putExtra(Cons.NOTICE_URL, realContent);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent pi = PendingIntent.getActivity(context, RandomUtil.getRandomSixInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pi = PendingIntent.getActivity(context, RandomUtil.getRandomSixInt(), intent, OSUtils.isAndroid12() ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT);
         b.setContentIntent(pi);
         Notification notification = b.build();
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
@@ -255,6 +255,8 @@ public class NoticeUtil {
             mChannel.enableVibration(vibration);
             if (vibration) {
                 mChannel.setVibrationPattern(new long[]{100, 200, 300, 400, 500});
+            } else {
+                mChannel.setVibrationPattern(new long[]{0});
             }
             //最后在notificationmanager中创建该通知渠道
             if (mNotificationManager != null) {

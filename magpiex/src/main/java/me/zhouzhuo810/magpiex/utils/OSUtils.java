@@ -8,6 +8,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
+
 /**
  * 系统工具类，判断当前手机系统
  *
@@ -122,6 +124,46 @@ public class OSUtils {
             }
         }
         return line;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.LOLLIPOP)
+    public static boolean isAndroid5() {
+        return Build.VERSION.SDK_INT >= 21;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.M)
+    public static boolean isAndroid6() {
+        return Build.VERSION.SDK_INT >= 23;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.N)
+    public static boolean isAndroid7() {
+        return Build.VERSION.SDK_INT >= 24;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.O)
+    public static boolean isAndroid8() {
+        return Build.VERSION.SDK_INT >= 26;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.P)
+    public static boolean isAndroid9() {
+        return Build.VERSION.SDK_INT >= 28;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.Q)
+    public static boolean isAndroid10() {
+        return Build.VERSION.SDK_INT >= 29;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
+    public static boolean isAndroid11() {
+        return Build.VERSION.SDK_INT >= 30;
+    }
+    
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    public static boolean isAndroid12() {
+        return Build.VERSION.SDK_INT >= 31;
     }
 }
 

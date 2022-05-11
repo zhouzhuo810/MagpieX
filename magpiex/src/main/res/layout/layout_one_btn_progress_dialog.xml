@@ -18,6 +18,7 @@
         android:paddingStart="60px"
         android:paddingEnd="60px"
         android:textColor="?attr/x_dialog_title_text_color"
+        tools:textColor="@color/colorBlack"
         android:textSize="@dimen/base_dialog_title_text_size"
         android:textStyle="bold"
         tools:text="标题" />
@@ -38,6 +39,7 @@
         android:paddingStart="60px"
         android:paddingEnd="60px"
         android:textColor="?attr/x_dialog_content_text_color"
+        tools:textColor="@color/colorBlack80"
         android:textSize="@dimen/base_dialog_title_text_size"
         tools:text="消息" />
 
@@ -67,7 +69,8 @@
             android:layout_weight="1"
             android:background="?attr/x_dialog_btn_bg_drawable"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_btn_text_color"
+            android:textColor="?attr/x_dialog_btn_cancel_text_color"
+            tools:textColor="@color/colorBlack"
             android:textSize="@dimen/base_dialog_title_text_size"
             android:visibility="gone"
             tools:text="取消" />
@@ -86,7 +89,8 @@
             android:background="?attr/x_dialog_btn_bg_drawable"
             android:gravity="center"
             android:focusable="true"
-            android:textColor="?attr/x_dialog_btn_text_color"
+            android:textColor="?attr/x_dialog_btn_ok_text_color"
+            tools:textColor="@color/colorBlack"
             android:textSize="@dimen/base_dialog_title_text_size"
             tools:text="确定" />
     </LinearLayout>

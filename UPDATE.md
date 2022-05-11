@@ -1,6 +1,10 @@
 
 > 2.1.9
 > - 优化NumberUtil；
+> - CollectionUtil 新增 subList 方法；
+> - NoticeUtil 兼容 Android 12；
+> - OSUtils 添加 isAndroid5 ～ isAndroid12 方法；
+> - 对话框颜色配置属性区分取消和确定按钮的文字颜色；
 
 > 2.1.8
 > - Indicator 和 Indicator2 添加 setOnItemClickListener 方法，用于重复点击监听；

@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class CollectionUtil {
-
+    
     /**
      * List是否为空或size为0
      *
@@ -17,9 +17,10 @@ public class CollectionUtil {
     public static <T> boolean isEmpty(List<T> list) {
         return list == null || list.size() == 0;
     }
-
+    
     /**
      * String集合转String数组
+     *
      * @param list 集合
      * @return 数组
      */
@@ -27,15 +28,16 @@ public class CollectionUtil {
         if (list == null) {
             return null;
         }
-        String [] result = new String[list.size()];
+        String[] result = new String[list.size()];
         for (int i = 0; i < list.size(); i++) {
             result[i] = list.get(i);
         }
         return result;
     }
-
+    
     /**
      * String数组转String集合
+     *
      * @param strings 数组
      * @return 集合
      */
@@ -45,7 +47,7 @@ public class CollectionUtil {
         }
         return Arrays.asList(strings);
     }
-
+    
     /**
      * 排序(默认顺序)
      *
@@ -54,7 +56,7 @@ public class CollectionUtil {
     public static void sort(List<String> list) {
         sort(list, false);
     }
-
+    
     /**
      * 排序
      *
@@ -85,5 +87,24 @@ public class CollectionUtil {
                 Collections.reverse(list);
             }
         }
+    }
+    
+    
+    /**
+     * 截取数组数据
+     *
+     * @return 结果
+     */
+    public static <T> List<T> subList(List<T> data, int fromIndex, int toIndex) {
+        if (data == null) {
+            return null;
+        }
+        if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex) {
+            return null;
+        }
+        if (data.size() > toIndex) {
+            return data.subList(fromIndex, toIndex);
+        }
+        return data;
     }
 }
