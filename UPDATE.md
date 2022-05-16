@@ -1,4 +1,7 @@
 
+> 2.2.0
+> - 优化 NetworkUtil；
+
 > 2.1.9
 > - 优化NumberUtil；
 > - CollectionUtil 新增 subList 方法；
