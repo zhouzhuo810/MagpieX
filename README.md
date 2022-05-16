@@ -25,7 +25,7 @@ allprojects {
 
 
 ```
-    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.1.9'
+    implementation 'com.gitee.zhouzhuo0810:MagpieX:2.2.0'
 ```
 
 
