@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 
 import com.google.gson.Gson;
 
@@ -53,6 +54,7 @@ public class MapActivity extends BaseActivity {
 
     private MapEntity getTestData() {
         String json = AssetsUtil.getFileToStringFromAssets("test.json");
+        Log.e("xxx", "json=" + json);
         Gson gson = new Gson();
         MainInfoBean mainInfoBean = gson.fromJson(json, MainInfoBean.class);
         if (mainInfoBean.getCode().equals("1")) {

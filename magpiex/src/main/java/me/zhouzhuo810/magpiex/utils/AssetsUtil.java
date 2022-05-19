@@ -2,10 +2,8 @@ package me.zhouzhuo810.magpiex.utils;
 
 import android.content.res.AssetManager;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 
 /**
  * assets工具
@@ -14,7 +12,7 @@ import java.io.InputStreamReader;
  * @date 6/15/21 1:52 PM
  */
 public class AssetsUtil {
-
+    
     /**
      * 获取assets文件内容
      *
@@ -23,21 +21,7 @@ public class AssetsUtil {
      */
     public static String getFileToStringFromAssets(String path) {
         //将json数据变成字符串
-        StringBuilder stringBuilder = new StringBuilder();
-        try {
-            //获取assets资源管理器
-            AssetManager assetManager = BaseUtil.getApp().getAssets();
-            //通过管理器打开文件并读取
-            BufferedReader bf = new BufferedReader(new InputStreamReader(
-                    assetManager.open(path)));
-            String line;
-            while ((line = bf.readLine()) != null) {
-                stringBuilder.append(line);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return stringBuilder.toString();
+        return new String(getFileToByteArrayFromAssets(path));
     }
     
     /**
