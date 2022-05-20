@@ -5,6 +5,8 @@ import android.graphics.Color;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.UnderlineSpan;
@@ -19,7 +21,6 @@ import java.lang.reflect.Method;
 import androidx.annotation.ColorInt;
 import androidx.annotation.ColorRes;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.SimpleItemAnimator;
 
 public class ViewUtil {
     private static final String METHOD_GET_MAX_WIDTH = "getMaxWidth";
@@ -103,6 +104,25 @@ public class ViewUtil {
         }
     }
     
+    
+    /**
+     * 设置背景的边框颜色，前提是背景是 GradientDrawable
+     *
+     * @param view        目标 View
+     * @param strokeWidth 边框宽度（px，不用缩放）
+     * @param color       边框颜色
+     */
+    public static void setBackgroundBorderColor(View view, int strokeWidth, int color) {
+        Drawable background = view.getBackground();
+        if (background != null) {
+            if (background instanceof GradientDrawable) {
+                GradientDrawable drawable = (GradientDrawable) background.mutate();
+                drawable.setStroke(SimpleUtil.getScaledValue(strokeWidth), color);
+            }
+        }
+    }
+    
+    
     /**
      * 设置TextView文字颜色
      *
@@ -148,7 +168,7 @@ public class ViewUtil {
     public static int getMinWidth(View view) {
         return view.getMinimumWidth();
     }
-
+    
     public static int getTextViewMinWidth(TextView view) {
         return view.getMinWidth();
     }
@@ -156,7 +176,7 @@ public class ViewUtil {
     public static int getMinHeight(View view) {
         return view.getMinimumHeight();
     }
-
+    
     public static int getTextViewMinHeight(TextView view) {
         return view.getMinHeight();
     }
@@ -183,6 +203,7 @@ public class ViewUtil {
     
     /**
      * 移除 RecyclerView 的 item 动画
+     *
      * @param rv RecyclerView
      */
     public static void removeRecyclerViewItemAnimator(RecyclerView rv) {

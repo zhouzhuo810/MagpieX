@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -860,7 +861,7 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
             mOnBackPressedCallback.setEnabled(true);
         }
         if (BaseUtil.isLogEnable()) {
-            Log.d("PrintFragmentName", "(" + getClass().getSimpleName() + ".java:1)"+"\na.a(" + getClass().getSimpleName() + ".kt:1)");
+            Log.d("PrintFragmentName", "(" + getClass().getSimpleName() + ".java:1)" + "\na.a(" + getClass().getSimpleName() + ".kt:1)");
         }
         onVisible();
     }
@@ -1028,5 +1029,29 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
         if (disposable != null && !disposable.isDisposed()) {
             disposable.dispose();
         }
+    }
+    
+    /**
+     * 异步任务
+     *
+     * @param io   子线程 Runnable
+     * @param main 主线程 Runnable
+     */
+    public void async(Runnable io, Runnable main) {
+        IBaseActivity myAct = getBaseAct();
+        if (myAct != null) {
+            myAct.async(io, main);
+        }
+    }
+    
+    
+    /**
+     * 是否处于深色模式
+     *
+     * @return 是否
+     */
+    public boolean isDarkMode() {
+        return (getResources().getConfiguration().uiMode
+            & Configuration.UI_MODE_NIGHT_YES) != 0;
     }
 }

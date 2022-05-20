@@ -1,5 +1,7 @@
 package me.zhouzhuo810.magpiex.utils;
 
+import android.text.TextUtils;
+
 import java.text.DecimalFormat;
 
 /**
@@ -103,4 +105,13 @@ public class NumberUtil {
         return new DecimalFormat(pattern.toString()).format(f);
     }
     
+    /**
+     * 是不是纯数字(不包括小数点)
+     */
+    public boolean isDigitsOnly(CharSequence charSequence) {
+        if (charSequence == null) {
+            return false;
+        }
+        return TextUtils.isDigitsOnly(charSequence);
+    }
 }

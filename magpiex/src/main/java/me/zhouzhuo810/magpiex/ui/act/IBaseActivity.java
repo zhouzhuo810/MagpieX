@@ -322,4 +322,11 @@ public interface IBaseActivity {
      */
     boolean shouldNotScreenAdapt();
     
+    /**
+     * 异步任务
+     *
+     * @param io   子线程 Runnable
+     * @param main 主线程 Runnable
+     */
+    void async(Runnable io, Runnable main);
 }

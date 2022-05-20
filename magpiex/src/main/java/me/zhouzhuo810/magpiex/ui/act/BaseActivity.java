@@ -45,6 +45,7 @@ import me.zhouzhuo810.magpiex.utils.CollectionUtil;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 import me.zhouzhuo810.magpiex.utils.SpUtil;
+import me.zhouzhuo810.magpiex.utils.thread.AsyncExecutor;
 
 /**
  * @author zhouzhuo810
@@ -68,7 +69,7 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-    
+        
         if (needAlwaysScreenOn()) {
             try {
                 getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -76,7 +77,7 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
                 e.printStackTrace();
             }
         }
-    
+        
         super.onCreate(savedInstanceState);
         
         mContext = this;
@@ -85,7 +86,7 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
         if (layoutId == 0) {
             return;
         }
-    
+        
         EventBus.getDefault().register(this);
         
         setContentView(layoutId);
@@ -134,7 +135,7 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
         SpUtil.putString(Cons.SP_KEY_OF_CURRENT_ACTIVITY_OR_FRAGMENT_NAME, simpleName);
         
         if (BaseUtil.isLogEnable()) {
-            Log.d("PrintActivityName", "(" + simpleName + ".java:1)"+"\na.a(" + simpleName + ".kt:1)");
+            Log.d("PrintActivityName", "(" + simpleName + ".java:1)" + "\na.a(" + simpleName + ".kt:1)");
         }
     }
     
@@ -664,6 +665,7 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     
     /**
      * 多语言切换之前的Context，目前发现系统打印服务需要使用这个Context才能调用。
+     *
      * @return Context
      */
     public Context getOriginalContext() {
@@ -870,5 +872,33 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
         return false;
     }
     
+    @Override
+    public void async(Runnable io, Runnable main) {
+        AsyncExecutor.getInstance()
+            .execute(new Runnable() {
+                @Override
+                public void run() {
+                    if (ActivityUtil.isDestroy(BaseActivity.this)) {
+                        return;
+                    }
+                    if (io != null) {
+                        io.run();
+                    }
+                    if (main != null) {
+                        runOnUiThread(main);
+                    }
+                }
+            });
+    }
+    
+    /**
+     * 是否处于深色模式
+     *
+     * @return 是否
+     */
+    public boolean isDarkMode() {
+        return (getResources().getConfiguration().uiMode
+            & Configuration.UI_MODE_NIGHT_YES) != 0;
+    }
     
 }
