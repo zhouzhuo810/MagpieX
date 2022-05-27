@@ -308,10 +308,17 @@ public class ScrollGridRecyclerView<T> extends RecyclerView {
         }
     }
     
+    /**
+     * 只停止滚动，不刷新列表
+     */
+    public void onlyStopScroll() {
+        super.stopScroll();
+    }
+    
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        stopScroll();
+        onlyStopScroll();
     }
     
 }

@@ -1,6 +1,7 @@
 
 > 2.2.0
 > - 优化 NetworkUtil；
+> - 优化 ScrollGridRecyclerView 和 ScrollListRecyclerView；
 
 > 2.1.9
 > - 优化NumberUtil；

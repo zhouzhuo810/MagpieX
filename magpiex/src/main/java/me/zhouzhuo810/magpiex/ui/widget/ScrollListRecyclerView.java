@@ -298,10 +298,17 @@ public class ScrollListRecyclerView<T> extends RecyclerView {
         return super.onTouchEvent(e);
     }
     
+    /**
+     * 只停止滚动，不刷新列表
+     */
+    public void onlyStopScroll() {
+        super.stopScroll();
+    }
+    
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        stopScroll();
+        onlyStopScroll();
     }
     
     
