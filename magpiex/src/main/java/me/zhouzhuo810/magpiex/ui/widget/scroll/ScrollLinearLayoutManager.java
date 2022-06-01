@@ -82,4 +82,14 @@ public class ScrollLinearLayoutManager extends LinearLayoutManager {
             e.printStackTrace();
         }
     }
+    
+    @Override
+    public int computeVerticalScrollOffset(RecyclerView.State state) {
+        try {
+            return super.computeVerticalScrollOffset(state);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }
