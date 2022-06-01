@@ -321,4 +321,12 @@ public class ScrollGridRecyclerView<T> extends RecyclerView {
         onlyStopScroll();
     }
     
+    @Override
+    public boolean canScrollVertically(int direction) {
+        try {
+            return super.canScrollVertically(direction);
+        } catch (Exception e) {
+            return true;
+        }
+    }
 }

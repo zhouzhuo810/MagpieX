@@ -3,11 +3,8 @@ package me.zhouzhuo810.magpiex.ui.widget;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.os.Parcel;
-import android.os.Parcelable;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
-import android.view.View;
 
 import java.util.List;
 
@@ -309,6 +306,15 @@ public class ScrollListRecyclerView<T> extends RecyclerView {
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         onlyStopScroll();
+    }
+    
+    @Override
+    public boolean canScrollVertically(int direction) {
+        try {
+            return super.canScrollVertically(direction);
+        } catch (Exception e) {
+            return true;
+        }
     }
     
     
