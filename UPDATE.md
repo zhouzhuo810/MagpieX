@@ -1,4 +1,7 @@
 
+> 2.2.2
+> - 优化 ScrollGridRecyclerView 和 ScrollListRecyclerView；
+
 > 2.2.1
 > - 优化 ScrollGridRecyclerView 和 ScrollListRecyclerView；
 
