@@ -17,6 +17,14 @@ public class RandomUtil {
         return (int) (Math.random() * (to - from)) + from;
     }
     
+    
+    /**
+     * 获取随机从[from,to)的随机长整数
+     */
+    public static long getRandomLongFromTo(long from, long to) {
+        return (long) (Math.random() * (to - from)) + from;
+    }
+    
     /**
      * 获取随机从[from,to)的随机浮点数double
      */

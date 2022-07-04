@@ -1,4 +1,7 @@
 
+> 2.2.4
+> - BaseFragment 中的`refreshDataIfNeeded()` 改名为 `lazyLoadDataIfNeeded()`；
+
 > 2.2.3
 > - 优化 ScrollGridRecyclerView 和 ScrollListRecyclerView；
 

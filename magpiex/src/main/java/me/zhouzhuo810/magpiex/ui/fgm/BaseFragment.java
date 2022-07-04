@@ -897,7 +897,7 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
      */
     @CallSuper
     public void refreshDataIfNeeded(Object... params) {
-        refreshDataIfNeeded();
+        lazyLoadDataIfNeeded();
     }
     
     /**
@@ -907,14 +907,14 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
      */
     @CallSuper
     public void refreshDataIfNeeded(Bundle params) {
-        refreshDataIfNeeded();
+        lazyLoadDataIfNeeded();
     }
     
     /**
      * 刷新数据，可在任何时机调用。如果调用时，界面并没有显示，或者压根就没有走生命周期。此时会标记为延迟加载，
      * 在界面真正显示到界面时，会调用{@link #lazyLoadData()}。
      */
-    public final void refreshDataIfNeeded() {
+    public final void lazyLoadDataIfNeeded() {
         if (mViewActualVisible) {
             mNeedLazeLoaded = false;
             lazyLoadData();

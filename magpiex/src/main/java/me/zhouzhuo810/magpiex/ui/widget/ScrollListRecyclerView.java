@@ -96,8 +96,8 @@ public class ScrollListRecyclerView<T> extends RecyclerView {
     }
     
     private void init(Context context, AttributeSet attrs) {
+        setItemAnimator(null);
         setLayoutManager(getScrollLayoutManager(context));
-        ViewUtil.removeRecyclerViewItemAnimator(this);
         if (attrs != null) {
             TypedArray t = context.obtainStyledAttributes(attrs, R.styleable.ScrollListRecyclerView);
             mScrollEnable = t.getBoolean(R.styleable.ScrollListRecyclerView_slr_scrollEnable, true);

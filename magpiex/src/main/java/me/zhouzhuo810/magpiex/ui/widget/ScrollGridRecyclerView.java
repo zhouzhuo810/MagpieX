@@ -49,6 +49,7 @@ public class ScrollGridRecyclerView<T> extends RecyclerView {
     
     
     private void init(Context context, AttributeSet attrs, int spanCount) {
+        setItemAnimator(null);
         if (attrs != null) {
             TypedArray t = context.obtainStyledAttributes(attrs, R.styleable.ScrollGridRecyclerView);
             mScrollEnable = t.getBoolean(R.styleable.ScrollGridRecyclerView_sgr_scrollEnable, true);
@@ -70,7 +71,6 @@ public class ScrollGridRecyclerView<T> extends RecyclerView {
             setLayoutManager(getScrollLayoutManager(context, spanCount));
             setScrollSpeed(20);
         }
-        ViewUtil.removeRecyclerViewItemAnimator(this);
         addOnScrollListener(new OnVerticalScrollListener() {
             @Override
             protected void onScrolledToTop() {
