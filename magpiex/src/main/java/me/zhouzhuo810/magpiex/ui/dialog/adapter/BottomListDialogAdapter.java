@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.Gravity;
 import android.widget.TextView;
 
+import java.io.File;
 import java.util.List;
 
 import me.zhouzhuo810.magpiex.R;
@@ -54,6 +55,8 @@ public class BottomListDialogAdapter<T> extends RvBaseAdapter<T> {
             view.setText(((IBottomSheetProvider) item).getShowContent());
         } else if (item instanceof CharSequence) {
             view.setText((CharSequence) item);
+        } else if (item instanceof File) {
+            view.setText(((File) item).getName());
         } else {
             throw new RuntimeException("showBottomSheet 范型 必须是 CharSequence 或 CharSequence的子类 或者 IBottomSheetProvider 的子类");
         }
