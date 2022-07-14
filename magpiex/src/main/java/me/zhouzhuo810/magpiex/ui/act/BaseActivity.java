@@ -508,47 +508,46 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     }
     
     @Override
-    public void showListDialog(String[] items, boolean cancelable, ListDialog.OnItemClick onItemClick) {
-        showListDialog(null, CollectionUtil.stringToList(items), cancelable, null, onItemClick);
+    public <T> void showListDialog(T[] items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick) {
+        showListDialog(null, CollectionUtil.asList(items), cancelable, null, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, String[] items, boolean cancelable, ListDialog.OnItemClick onItemClick) {
-        showListDialog(title, CollectionUtil.stringToList(items), cancelable, null, onItemClick);
+    public <T> void showListDialog(CharSequence title, T[] items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick) {
+        showListDialog(title, CollectionUtil.asList(items), cancelable, null, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, String[] items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick onItemClick) {
-        showListDialog(title, CollectionUtil.stringToList(items), alignLeft, cancelable, null, onItemClick);
+    public <T> void showListDialog(CharSequence title, T[] items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick<T> onItemClick) {
+        showListDialog(title, CollectionUtil.asList(items), alignLeft, cancelable, null, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, List<String> items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick onItemClick) {
+    public <T> void showListDialog(CharSequence title, List<T> items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick<T> onItemClick) {
         showListDialog(title, items, alignLeft, cancelable, null, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, List<String> items, boolean cancelable, ListDialog.OnItemClick onItemClick) {
+    public <T> void showListDialog(CharSequence title, List<T> items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick) {
         showListDialog(title, items, cancelable, null, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, List<String> items, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick onItemClick) {
+    public <T> void showListDialog(CharSequence title, List<T> items, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick<T> onItemClick) {
         showListDialog(title, items, false, cancelable, onDismissListener, onItemClick);
     }
     
     @Override
-    public void showListDialog(CharSequence title, List<String> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick onItemClick) {
+    public <T> void showListDialog(CharSequence title, List<T> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick<T> onItemClick) {
         hideListDialog();
-        listDialog = new ListDialog();
-        listDialog
+        listDialog = new ListDialog<T>()
             .setOnItemClick(onItemClick)
             .setOnDismissListener(onDismissListener)
             .setAlignLeft(alignLeft)
             .setLandscape(isLandscapeDialog())
             .setTitle(title)
-            .setItems(items)
-            .setCancelable(cancelable);
+            .setItems(items);
+        listDialog.setCancelable(cancelable);
         listDialog.show(getSupportFragmentManager(), getClass().getSimpleName());
     }
     
@@ -560,35 +559,34 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     }
     
     @Override
-    public void showBottomSheet(List<String> items, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick) {
+    public <T> void showBottomSheet(List<T> items, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick) {
         showBottomSheet(items, false, cancelable, onItemClick);
     }
     
     @Override
-    public void showBottomSheet(String[] items, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick) {
-        showBottomSheet(CollectionUtil.stringToList(items), false, cancelable, onItemClick);
+    public <T> void showBottomSheet(T[] items, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick) {
+        showBottomSheet(CollectionUtil.asList(items), false, cancelable, onItemClick);
     }
     
     @Override
-    public void showBottomSheet(List<String> items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick) {
+    public <T> void showBottomSheet(List<T> items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick) {
         showBottomSheet(items, alignLeft, cancelable, null, onItemClick);
     }
     
     @Override
-    public void showBottomSheet(String[] items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick) {
-        showBottomSheet(CollectionUtil.stringToList(items), alignLeft, cancelable, null, onItemClick);
+    public <T> void showBottomSheet(T[] items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick) {
+        showBottomSheet(CollectionUtil.asList(items), alignLeft, cancelable, null, onItemClick);
     }
     
     @Override
-    public void showBottomSheet(String[] items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick onItemClick) {
-        showBottomSheet(CollectionUtil.stringToList(items), alignLeft, cancelable, onDismissListener, onItemClick);
+    public <T> void showBottomSheet(T[] items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick<T> onItemClick) {
+        showBottomSheet(CollectionUtil.asList(items), alignLeft, cancelable, onDismissListener, onItemClick);
     }
     
     @Override
-    public void showBottomSheet(List<String> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick onItemClick) {
+    public <T> void showBottomSheet(List<T> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick<T> onItemClick) {
         hideBottomSheet();
-        bsDialog = new BottomSheetDialog();
-        bsDialog
+        bsDialog = new BottomSheetDialog<T>()
             .setOnItemClick(onItemClick)
             .setOnDismissListener(onDismissListener)
             .setItems(items)

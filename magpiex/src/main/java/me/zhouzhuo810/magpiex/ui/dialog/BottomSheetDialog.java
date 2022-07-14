@@ -26,6 +26,7 @@ import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
 import me.zhouzhuo810.magpiex.ui.dialog.adapter.BottomListDialogAdapter;
 import me.zhouzhuo810.magpiex.ui.dialog.adapter.ListDialogAdapter;
+import me.zhouzhuo810.magpiex.ui.widget.intef.IBottomSheetProvider;
 import me.zhouzhuo810.magpiex.utils.DrawableUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 
@@ -35,17 +36,17 @@ import me.zhouzhuo810.magpiex.utils.SimpleUtil;
  * @author zhouzhuo810
  * @date 6/15/21 1:54 PM
  */
-public class BottomSheetDialog extends DialogFragment {
+public class BottomSheetDialog<T> extends DialogFragment {
     
-    private List<String> items;
-    private OnItemClick onItemClick;
+    private List<T> items;
+    private OnItemClick<T> onItemClick;
     private boolean alignLeft;
     private boolean landscape;
     private DialogInterface.OnDismissListener dismissListener;
-    private BottomListDialogAdapter adapter;
+    private BottomListDialogAdapter<T> adapter;
     
-    public interface OnItemClick {
-        void onItemClick(int position, String item);
+    public interface OnItemClick<T> {
+        void onItemClick(int position, T item);
     }
     
     /**
@@ -54,7 +55,7 @@ public class BottomSheetDialog extends DialogFragment {
      * @param dismissListener 监听
      * @return 自己
      */
-    public BottomSheetDialog setOnDismissListener(DialogInterface.OnDismissListener dismissListener) {
+    public BottomSheetDialog<T> setOnDismissListener(DialogInterface.OnDismissListener dismissListener) {
         this.dismissListener = dismissListener;
         return this;
     }
@@ -66,7 +67,7 @@ public class BottomSheetDialog extends DialogFragment {
      * @param onItemClick 点击回调
      * @return 自己
      */
-    public BottomSheetDialog setOnItemClick(OnItemClick onItemClick) {
+    public BottomSheetDialog<T> setOnItemClick(OnItemClick<T> onItemClick) {
         this.onItemClick = onItemClick;
         return this;
     }
@@ -77,7 +78,7 @@ public class BottomSheetDialog extends DialogFragment {
      * @param landscape 是否
      * @return 自己
      */
-    public BottomSheetDialog setLandscape(boolean landscape) {
+    public BottomSheetDialog<T> setLandscape(boolean landscape) {
         this.landscape = landscape;
         if (adapter != null) {
             adapter.setLandscape(landscape);
@@ -96,7 +97,7 @@ public class BottomSheetDialog extends DialogFragment {
      * @param alignLeft 是否左对齐，否则居中对齐
      * @return 自己
      */
-    public BottomSheetDialog setAlignLeft(boolean alignLeft) {
+    public BottomSheetDialog<T> setAlignLeft(boolean alignLeft) {
         this.alignLeft = alignLeft;
         if (adapter != null) {
             adapter.setAlignLeft(this.alignLeft);
@@ -111,7 +112,7 @@ public class BottomSheetDialog extends DialogFragment {
      * @param items 列表数据集合
      * @return 自己
      */
-    public BottomSheetDialog setItems(List<String> items) {
+    public BottomSheetDialog<T> setItems(List<T> items) {
         this.items = items;
         if (adapter != null) {
             adapter.notifyDataSetChanged();
@@ -120,7 +121,7 @@ public class BottomSheetDialog extends DialogFragment {
     }
     
     
-    public BottomListDialogAdapter getAdapter() {
+    public BottomListDialogAdapter<T> getAdapter() {
         return adapter;
     }
     
@@ -163,7 +164,7 @@ public class BottomSheetDialog extends DialogFragment {
         RecyclerView rv = rootView.findViewById(R.id.rv);
         rv.setLayoutManager(new LinearLayoutManager(getActivity()));
         rv.setHasFixedSize(true);
-        adapter = new BottomListDialogAdapter(getActivity(), items, landscape);
+        adapter = new BottomListDialogAdapter<T>(getActivity(), items, landscape);
         adapter.setAlignLeft(alignLeft);
         adapter.setOnItemClickListener(new RvBaseAdapter.OnItemClickListener() {
             @Override

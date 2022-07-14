@@ -21,6 +21,7 @@ import me.zhouzhuo810.magpiex.ui.dialog.OneBtnProgressDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.TwoBtnEditDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.TwoBtnTextDialog;
 import me.zhouzhuo810.magpiex.ui.fgm.BaseFragment;
+import me.zhouzhuo810.magpiex.ui.widget.intef.IBottomSheetProvider;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 
 /**
@@ -198,17 +199,17 @@ public interface IBaseActivity {
     
     void hideTwoBtnEditDialog();
     
-    void showListDialog(String[] items, boolean cancelable, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(T[] items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick);
     
-    void showListDialog(CharSequence title, String[] items, boolean cancelable, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, T[] items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick);
     
-    void showListDialog(CharSequence title, String[] items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, T[] items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick<T> onItemClick);
     
-    void showListDialog(CharSequence title, List<String> items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, List<T> items, boolean alignLeft, boolean cancelable, ListDialog.OnItemClick<T> onItemClick);
     
-    void showListDialog(CharSequence title, List<String> items, boolean cancelable, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, List<T> items, boolean cancelable, ListDialog.OnItemClick<T> onItemClick);
     
-    void showListDialog(CharSequence title, List<String> items, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, List<T> items, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick<T> onItemClick);
     
     /**
      * 显示列表对话框
@@ -220,21 +221,21 @@ public interface IBaseActivity {
      * @param onDismissListener 对话框消失回调
      * @param onItemClick       对话框点击回调
      */
-    void showListDialog(CharSequence title, List<String> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick onItemClick);
+    <T> void showListDialog(CharSequence title, List<T> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, ListDialog.OnItemClick<T> onItemClick);
     
     void hideListDialog();
     
-    void showBottomSheet(String[] items, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(List<T> items, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick);
     
-    void showBottomSheet(String[] items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(T[] items, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick);
     
-    void showBottomSheet(List<String> items, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(T[] items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick);
     
-    void showBottomSheet(List<String> items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(List<T> items, boolean alignLeft, boolean cancelable, BottomSheetDialog.OnItemClick<T> onItemClick);
     
-    void showBottomSheet(String[] items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(T[] items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick<T> onItemClick);
     
-    void showBottomSheet(List<String> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick onItemClick);
+    <T> void showBottomSheet(List<T> items, boolean alignLeft, boolean cancelable, DialogInterface.OnDismissListener onDismissListener, BottomSheetDialog.OnItemClick<T> onItemClick);
     
     void hideBottomSheet();
     

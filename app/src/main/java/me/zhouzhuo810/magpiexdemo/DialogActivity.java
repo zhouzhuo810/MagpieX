@@ -2,7 +2,6 @@ package me.zhouzhuo810.magpiexdemo;
 
 import android.content.DialogInterface;
 import android.os.Bundle;
-import androidx.annotation.Nullable;
 import android.text.InputType;
 import android.view.View;
 import android.widget.ImageView;
@@ -11,6 +10,7 @@ import android.widget.TextView;
 
 import java.util.concurrent.TimeUnit;
 
+import androidx.annotation.Nullable;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -80,7 +80,7 @@ public class DialogActivity extends BaseActivity {
     
     public void listDialog(View v) {
         String[] items = getResources().getStringArray(R.array.list_test_data);
-        showListDialog(getString(R.string.app_name), items, true, false,  new ListDialog.OnItemClick() {
+        showListDialog(getString(R.string.app_name), items, true, false, new ListDialog.OnItemClick<String>() {
             @Override
             public void onItemClick(int position, String item) {
                 ToastUtil.showToast("position = " + position + ", content = " + item);
@@ -101,20 +101,20 @@ public class DialogActivity extends BaseActivity {
                 ToastUtil.showToast(v.getText().toString().trim());
             }
         });*/
-//        showTwoBtnTextDialog(getString(R.string.app_name), "1. 【报工录入】增加重量模式，录入重量转换为数量\n" +
-//            "2. 【次品记录】增加重量模式，录入重量转换为数量\n" +
-//            "3. 【首页-显示内容设置】增加“型号规格”字段\n" +
-//            "4. 【停机记录】选择故障类停机原因时，停机状态变为“故障", true, new TwoBtnTextDialog.OnTwoBtnTextClick() {
-//            @Override
-//            public void onLeftClick(TextView v) {
-//                ToastUtil.showToast(v.getText().toString().trim());
-//            }
-//
-//            @Override
-//            public void onRightClick(TextView v) {
-//                ToastUtil.showToast(v.getText().toString().trim());
-//            }
-//        });
+        //        showTwoBtnTextDialog(getString(R.string.app_name), "1. 【报工录入】增加重量模式，录入重量转换为数量\n" +
+        //            "2. 【次品记录】增加重量模式，录入重量转换为数量\n" +
+        //            "3. 【首页-显示内容设置】增加“型号规格”字段\n" +
+        //            "4. 【停机记录】选择故障类停机原因时，停机状态变为“故障", true, new TwoBtnTextDialog.OnTwoBtnTextClick() {
+        //            @Override
+        //            public void onLeftClick(TextView v) {
+        //                ToastUtil.showToast(v.getText().toString().trim());
+        //            }
+        //
+        //            @Override
+        //            public void onRightClick(TextView v) {
+        //                ToastUtil.showToast(v.getText().toString().trim());
+        //            }
+        //        });
         showTwoBtnTextDialog(getString(R.string.app_name), "1. 【报工录入】增加重量模式，录入重量转换为数量\n" +
             "2. 【次品记录】增加重量模式，录入重量转换为数量\n" +
             "3. 【首页-显示内容设置】增加“型号规格”字段\n" +
@@ -149,7 +149,7 @@ public class DialogActivity extends BaseActivity {
             public void onLeftClick(TextView v) {
                 ToastUtil.showToast(v.getText().toString().trim());
             }
-
+            
             @Override
             public void onRightClick(TextView v) {
                 ToastUtil.showToast(v.getText().toString().trim());
@@ -237,7 +237,7 @@ public class DialogActivity extends BaseActivity {
         RxHelper.countDown(5, new Consumer<Long>() {
             @Override
             public void accept(Long disposable) throws Exception {
-//                showLoadingDialog("倒计时：" + (5 - disposable - 1) + "s");
+                //                showLoadingDialog("倒计时：" + (5 - disposable - 1) + "s");
             }
         }, new Action() {
             @Override
@@ -251,12 +251,12 @@ public class DialogActivity extends BaseActivity {
     
     public void bottomSheetDialog(View v) {
         String[] items = getResources().getStringArray(R.array.bottom_sheet_test_data);
-        showBottomSheet(items, true, true,  new DialogInterface.OnDismissListener() {
+        showBottomSheet(items, true, true, new DialogInterface.OnDismissListener() {
             @Override
             public void onDismiss(DialogInterface dialog) {
                 ToastUtil.showToast("dialog canceled");
             }
-        }, new BottomSheetDialog.OnItemClick() {
+        }, new BottomSheetDialog.OnItemClick<String>() {
             @Override
             public void onItemClick(int position, String item) {
                 ToastUtil.showToast("position = " + position + ", content = " + item);

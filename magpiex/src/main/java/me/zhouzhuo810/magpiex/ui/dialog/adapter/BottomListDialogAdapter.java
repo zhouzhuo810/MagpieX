@@ -8,6 +8,7 @@ import java.util.List;
 
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
+import me.zhouzhuo810.magpiex.ui.widget.intef.IBottomSheetProvider;
 
 /**
  * 底部Sheet对话框适配器
@@ -15,7 +16,7 @@ import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
  * @author zhouzhuo810
  * @date 6/15/21 1:53 PM
  */
-public class BottomListDialogAdapter extends RvBaseAdapter<String> {
+public class BottomListDialogAdapter<T> extends RvBaseAdapter<T> {
     
     private boolean alignLeft;
     private boolean landscape;
@@ -36,7 +37,7 @@ public class BottomListDialogAdapter extends RvBaseAdapter<String> {
         this.landscape = landscape;
     }
     
-    public BottomListDialogAdapter(Context context, List<String> data, boolean landscape) {
+    public BottomListDialogAdapter(Context context, List<T> data, boolean landscape) {
         super(context, data);
         this.landscape = landscape;
     }
@@ -47,9 +48,15 @@ public class BottomListDialogAdapter extends RvBaseAdapter<String> {
     }
     
     @Override
-    protected void fillData(ViewHolder holder, String item, int position) {
+    protected void fillData(ViewHolder holder, T item, int position) {
         TextView view = holder.getView(R.id.tv_name);
-        view.setText(item);
+        if (item instanceof IBottomSheetProvider) {
+            view.setText(((IBottomSheetProvider) item).getShowContent());
+        } else if (item instanceof CharSequence) {
+            view.setText((CharSequence) item);
+        } else {
+            throw new RuntimeException("showBottomSheet 范型 必须是 CharSequence 或 CharSequence的子类 或者 IBottomSheetProvider 的子类");
+        }
         holder.setVisible(R.id.line_item, position != 0);
         if (alignLeft) {
             view.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);

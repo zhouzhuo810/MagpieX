@@ -49,6 +49,20 @@ public class CollectionUtil {
     }
     
     /**
+     * 数组转List
+     *
+     * @param arrays 数组
+     * @param <T>    任意类型
+     * @return 集合
+     */
+    public static <T> List<T> asList(T[] arrays) {
+        if (arrays == null) {
+            return null;
+        }
+        return Arrays.asList(arrays);
+    }
+    
+    /**
      * 排序(默认顺序)
      *
      * @param list 集合

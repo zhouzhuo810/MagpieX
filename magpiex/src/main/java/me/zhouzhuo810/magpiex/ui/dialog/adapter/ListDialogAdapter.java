@@ -11,6 +11,7 @@ import java.util.List;
 
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
+import me.zhouzhuo810.magpiex.ui.widget.intef.IListDialogProvider;
 import me.zhouzhuo810.magpiex.utils.DrawableUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 
@@ -20,7 +21,7 @@ import me.zhouzhuo810.magpiex.utils.SimpleUtil;
  * @author zhouzhuo810
  * @date 6/15/21 1:53 PM
  */
-public class ListDialogAdapter extends RvBaseAdapter<String> {
+public class ListDialogAdapter<T> extends RvBaseAdapter<T> {
     
     private boolean alignLeft;
     private boolean landscape;
@@ -41,7 +42,7 @@ public class ListDialogAdapter extends RvBaseAdapter<String> {
         this.landscape = landscape;
     }
     
-    public ListDialogAdapter(Context context, List<String> data, boolean landscape) {
+    public ListDialogAdapter(Context context, List<T> data, boolean landscape) {
         super(context, data);
         this.landscape = landscape;
     }
@@ -52,9 +53,15 @@ public class ListDialogAdapter extends RvBaseAdapter<String> {
     }
     
     @Override
-    protected void fillData(ViewHolder holder, String item, int position) {
+    protected void fillData(ViewHolder holder, T item, int position) {
         TextView view = holder.getView(R.id.tv_name);
-        view.setText(item);
+        if (item instanceof IListDialogProvider) {
+            view.setText(((IListDialogProvider) item).getShowContent());
+        } else if (item instanceof CharSequence) {
+            view.setText((CharSequence) item);
+        } else {
+            throw new RuntimeException("showBottomSheet 范型 必须是 CharSequence 或 CharSequence的子类 或者 IListDialogProvider 的子类");
+        }
         holder.itemView.setBackgroundResource(R.drawable.item_bg_selector);
         holder.setVisible(R.id.line_item, position != 0);
         if (alignLeft) {

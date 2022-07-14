@@ -21,7 +21,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
 import me.zhouzhuo810.magpiex.ui.dialog.adapter.ListDialogAdapter;
-import me.zhouzhuo810.magpiex.utils.ScreenAdapterUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 
 /**
@@ -30,18 +29,18 @@ import me.zhouzhuo810.magpiex.utils.SimpleUtil;
  * @author zhouzhuo810
  * @date 6/15/21 1:54 PM
  */
-public class ListDialog extends DialogFragment {
+public class ListDialog<T> extends DialogFragment {
     
-    private List<String> items;
-    private OnItemClick onItemClick;
+    private List<T> items;
+    private OnItemClick<T> onItemClick;
     private DialogInterface.OnDismissListener dismissListener;
     private boolean alignLeft;
     private boolean landscape;
     private CharSequence title;
-    private ListDialogAdapter adapter;
+    private ListDialogAdapter<T> adapter;
     
-    public interface OnItemClick {
-        void onItemClick(int position, String item);
+    public interface OnItemClick<T> {
+        void onItemClick(int position, T item);
     }
     
     /**
@@ -50,7 +49,7 @@ public class ListDialog extends DialogFragment {
      * @param dismissListener 监听
      * @return 自己
      */
-    public ListDialog setOnDismissListener(DialogInterface.OnDismissListener dismissListener) {
+    public ListDialog<T> setOnDismissListener(DialogInterface.OnDismissListener dismissListener) {
         this.dismissListener = dismissListener;
         return this;
     }
@@ -61,7 +60,7 @@ public class ListDialog extends DialogFragment {
      * @param onItemClick 点击回调
      * @return 自己
      */
-    public ListDialog setOnItemClick(OnItemClick onItemClick) {
+    public ListDialog<T> setOnItemClick(OnItemClick<T> onItemClick) {
         this.onItemClick = onItemClick;
         return this;
     }
@@ -72,7 +71,7 @@ public class ListDialog extends DialogFragment {
      * @param title 标题，为空则表示不需要标题
      * @return 自己
      */
-    public ListDialog setTitle(CharSequence title) {
+    public ListDialog<T> setTitle(CharSequence title) {
         this.title = title;
         return this;
     }
@@ -83,7 +82,7 @@ public class ListDialog extends DialogFragment {
      * @param landscape 是否
      * @return 自己
      */
-    public ListDialog setLandscape(boolean landscape) {
+    public ListDialog<T> setLandscape(boolean landscape) {
         this.landscape = landscape;
         if (adapter != null) {
             adapter.setLandscape(landscape);
@@ -103,7 +102,7 @@ public class ListDialog extends DialogFragment {
      * @param alignLeft 是否左对齐，否则居中对齐
      * @return 自己
      */
-    public ListDialog setAlignLeft(boolean alignLeft) {
+    public ListDialog<T> setAlignLeft(boolean alignLeft) {
         this.alignLeft = alignLeft;
         if (adapter != null) {
             adapter.setAlignLeft(this.alignLeft);
@@ -118,7 +117,7 @@ public class ListDialog extends DialogFragment {
      * @param items 列表数据集合
      * @return 自己
      */
-    public ListDialog setItems(List<String> items) {
+    public ListDialog<T> setItems(List<T> items) {
         this.items = items;
         if (adapter != null) {
             adapter.notifyDataSetChanged();
@@ -127,7 +126,7 @@ public class ListDialog extends DialogFragment {
     }
     
     
-    public ListDialogAdapter getAdapter() {
+    public ListDialogAdapter<T> getAdapter() {
         return adapter;
     }
     
@@ -166,7 +165,7 @@ public class ListDialog extends DialogFragment {
         RecyclerView rv = rootView.findViewById(R.id.rv);
         rv.setLayoutManager(new LinearLayoutManager(getActivity()));
         rv.setHasFixedSize(true);
-        adapter = new ListDialogAdapter(getActivity(), items, landscape);
+        adapter = new ListDialogAdapter<>(getActivity(), items, landscape);
         if (TextUtils.isEmpty(title)) {
             line.setVisibility(View.GONE);
             tvTitle.setVisibility(View.GONE);
