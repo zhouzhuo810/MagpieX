@@ -1,4 +1,10 @@
 
+> 2.2.6
+> - 优化BaseActivity和BaseFragment的showListDialog和showBottomSheetDialog参数类型兼容File类型；
+
+> 2.2.5
+> - 优化BaseActivity和BaseFragment的showListDialog和showBottomSheetDialog参数类型支持范型；
+
 > 2.2.4
 > - BaseFragment 中的`refreshDataIfNeeded()` 改名为 `lazyLoadDataIfNeeded()`；
 
