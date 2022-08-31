@@ -115,7 +115,7 @@ public class ShineTextView extends AppCompatTextView {
                 @Override
                 public void accept(Long aLong) throws Exception {
                     int i = (int) (aLong % colorsText.length);
-                    setTextColor(colorsText[i]);
+                    ShineTextView.super.setTextColor(colorsText[i]);
                 }
             });
     }
@@ -125,7 +125,7 @@ public class ShineTextView extends AppCompatTextView {
         if (subscribeTextColor != null && !subscribeTextColor.isDisposed()) {
             subscribeTextColor.dispose();
         }
-        setTextColor(originTextColor);
+        super.setTextColor(originTextColor);
     }
     
     public void stopShiningTextColor(int textColor) {
@@ -133,7 +133,7 @@ public class ShineTextView extends AppCompatTextView {
         if (subscribeTextColor != null && !subscribeTextColor.isDisposed()) {
             subscribeTextColor.dispose();
         }
-        setTextColor(textColor);
+        super.setTextColor(textColor);
     }
     
     public int getDurationSeconds() {

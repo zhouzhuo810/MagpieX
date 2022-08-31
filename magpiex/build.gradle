@@ -8,8 +8,8 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 31
-        versionCode 58
-        versionName "6.7"
+        versionCode 59
+        versionName "6.8"
     }
 
     buildTypes {

@@ -1,3 +1,5 @@
+> 2.2.7
+- 修复 ShineTextView 原来颜色获取不正确问题；
 
 > 2.2.6
 > - 优化BaseActivity和BaseFragment的showListDialog和showBottomSheetDialog参数类型兼容File类型；
