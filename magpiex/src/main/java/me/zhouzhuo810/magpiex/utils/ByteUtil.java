@@ -1,13 +1,14 @@
 package me.zhouzhuo810.magpiex.utils;
 
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 
 /**
- *
  * Created by zz on 2016/11/10.
  */
 public class ByteUtil {
-
+    
     /**
      * byte[] to string,  for print byte[].
      *
@@ -21,7 +22,7 @@ public class ByteUtil {
         }
         return a;
     }
-
+    
     /**
      * byte to decimal string
      *
@@ -31,7 +32,7 @@ public class ByteUtil {
     public static String byteToDecimalString(byte b) {
         return Integer.parseInt(byteToHexString(b), 16) + "";
     }
-
+    
     /**
      * decimal string to byte
      *
@@ -40,9 +41,9 @@ public class ByteUtil {
      */
     public static byte decStringToByte(String decimalStr) {
         int value = Integer.parseInt(decimalStr);
-        return (byte)value;
+        return (byte) value;
     }
-
+    
     /**
      * byte to hexString, 0x2B to 2B
      *
@@ -56,20 +57,21 @@ public class ByteUtil {
         }
         return hex;
     }
-
+    
     /**
      * byte[] to int
      *
-     * @param b byte[] length = 4
+     * @param bytes byte[] length = 4
      * @return int
      */
-    public static int byteArrayToInt(byte[] b) {
-        return b[3] & 0xFF |
-                (b[2] & 0xFF) << 8 |
-                (b[1] & 0xFF) << 16 |
-                (b[0] & 0xFF) << 24;
+    public static int byteArrayToInt(byte[] bytes) {
+        int res = 0;
+        for (int i = 0; i < bytes.length; i++) {
+            res += (bytes[i] & 0xff) << i * 8;
+        }
+        return res;
     }
-
+    
     /**
      * int to byte[]
      *
@@ -84,7 +86,7 @@ public class ByteUtil {
         src[0] = (byte) (value & 0xFF);
         return src;
     }
-
+    
     /**
      * short to int
      *
@@ -134,4 +136,91 @@ public class ByteUtil {
         System.arraycopy(news, 0, bytes, old.length, news.length);
         return bytes;
     }
+    
+    /**
+     * 提取数组指定范围的字节
+     */
+    public static byte[] getSubBytes(byte[] bytes, int start, int end) {
+        if (bytes == null) {
+            return null;
+        }
+        if (start < 0 || start >= bytes.length) {
+            return null;
+        }
+        if (end < 0 || end >= bytes.length) {
+            return null;
+        }
+        if (start > end) {
+            return null;
+        }
+        byte[] newBytes = new byte[end - start + 1];
+        if (end + 1 - start >= 0)
+            System.arraycopy(bytes, start, newBytes, 0, end + 1 - start);
+        return newBytes;
+    }
+    
+    /**
+     * 获取指定字节数组的前面非0x00的数组
+     *
+     * @param bytes 字节数组
+     * @return 字节数组
+     */
+    public static byte[] getBytesNonZero(byte[] bytes) {
+        if (bytes == null) {
+            return null;
+        }
+        int count = 0;
+        for (byte aByte : bytes) {
+            if (aByte != 0x0) {
+                count++;
+            } else {
+                break;
+            }
+        }
+        if (count == 0) {
+            return null;
+        }
+        byte[] newBytes = new byte[count];
+        System.arraycopy(bytes, 0, newBytes, 0, count);
+        return newBytes;
+    }
+    
+    /**
+     * byte数组转成long
+     *
+     * @return long
+     */
+    public static long bytesToLong(byte[] bytes) {
+        long s = 0;
+        long s0 = bytes[0] & 0xff;// 最低位
+        long s1 = bytes[1] & 0xff;
+        long s2 = bytes[2] & 0xff;
+        long s3 = bytes[3] & 0xff;
+        long s4 = bytes[4] & 0xff;// 最低位
+        long s5 = bytes[5] & 0xff;
+        long s6 = bytes[6] & 0xff;
+        long s7 = bytes[7] & 0xff;
+        
+        // s0不变
+        s1 <<= 8;
+        s2 <<= 16;
+        s3 <<= 24;
+        s4 <<= 8 * 4;
+        s5 <<= 8 * 5;
+        s6 <<= 8 * 6;
+        s7 <<= 8 * 7;
+        s = s0 | s1 | s2 | s3 | s4 | s5 | s6 | s7;
+        return s;
+    }
+    
+    /**
+     * 字节数组转Short
+     *
+     * @param bytes 字节数组
+     * @return short
+     */
+    public static short bytesToShort(byte[] bytes) {
+        return ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).getShort();
+    }
+    
 }
