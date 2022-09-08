@@ -64,7 +64,7 @@ allprojects {
     //ConstraintLayout
     api 'androidx.constraintlayout:constraintlayout:2.0.4'
     //XXPermissions
-    api 'com.github.getActivity:XXPermissions:13.2'
+    api 'com.github.getActivity:XXPermissions:16.0'
 ```
 
 #### 屏幕适配配置
