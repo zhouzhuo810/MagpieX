@@ -1,3 +1,6 @@
+> 2.2.8
+- 更新 ByteUtil 和 DrawableUtil
+
 > 2.2.7
 - 修复 ShineTextView 原来颜色获取不正确问题；
 
