@@ -41,7 +41,7 @@ public interface IPagerIndicator2 {
      * @param position 位置
      * @param title    标题
      */
-    Indicator2 updateText(int position, String title);
+    Indicator2 updateText(int position, CharSequence title);
     
     /**
      * 设置选中的文字的颜色

@@ -1,3 +1,6 @@
+> 2.2.9
+- 更新 ByteUtil 和 DrawableUtil
+
 > 2.2.8
 - 更新 ByteUtil 和 DrawableUtil
 

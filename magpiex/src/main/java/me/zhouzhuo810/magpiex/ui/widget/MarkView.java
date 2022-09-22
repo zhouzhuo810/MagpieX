@@ -5,6 +5,7 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -328,6 +329,14 @@ public class MarkView extends View {
     public MarkView setBgColorRes(int colorRes) {
         this.bgColor = getContext().getResources().getColor(colorRes);
         bgPaint.setColor(bgColor);
+        return this;
+    }
+    
+    public MarkView setTypeface(Typeface typeface) {
+        if (typeface == null) {
+            return this;
+        }
+        textPaint.setTypeface(typeface);
         return this;
     }
     

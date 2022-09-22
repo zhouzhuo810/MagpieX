@@ -49,7 +49,7 @@ public class PagerActivity extends BaseActivity {
     
     @Override
     public void initData() {
-        List<String> titles = new ArrayList<>();
+        List<CharSequence> titles = new ArrayList<>();
         titles.add("推荐");
         titles.add("军事");
         titles.add("生活");

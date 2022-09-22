@@ -2,6 +2,7 @@ package me.zhouzhuo810.magpiex.ui.widget;
 
 import android.content.Context;
 import android.content.res.TypedArray;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -27,7 +28,7 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * Created by admin on 2017/7/27.
  */
 public class TabBar extends LinearLayout {
-
+    
     private RelativeLayout ll0;
     private ImageView iv0;
     private TextView tv0;
@@ -52,13 +53,13 @@ public class TabBar extends LinearLayout {
     private ImageView iv5;
     private TextView tv5;
     private View line5;
-
+    
     private int position = 0;
-
+    
     private OnTabBarClick onTabBarClick;
-
+    
     private int tabCount = 5;
-
+    
     private int[] pressIcons;
     private int[] normalIcons;
     private int textColorNormal;
@@ -74,43 +75,43 @@ public class TabBar extends LinearLayout {
     private boolean showText;
     private boolean showUnderLine;
     private boolean autoIconColor;
-
+    
     public static final int TAB_COUNT_TWO = 2;
     public static final int TAB_COUNT_THREE = 3;
     public static final int TAB_COUNT_FOUR = 4;
     public static final int TAB_COUNT_FIVE = 5;
     public static final int TAB_COUNT_SIX = 6;
-
+    
     @Retention(SOURCE)
     @IntDef({TAB_COUNT_TWO, TAB_COUNT_THREE, TAB_COUNT_FOUR, TAB_COUNT_FIVE, TAB_COUNT_SIX})
     public @interface TabCount {
     }
-
+    
     public interface OnTabBarClick {
         void onTabClick(ImageView iv, TextView tv, int position, boolean changed);
     }
-
+    
     public TabBar(Context context) {
         super(context);
         init(context, null);
     }
-
+    
     public TabBar(Context context, AttributeSet attrs) {
         super(context, attrs);
         init(context, attrs);
     }
-
+    
     public TabBar(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init(context, attrs);
     }
-
+    
     @RequiresApi(value = 21)
     public TabBar(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
         init(context, attrs);
     }
-
+    
     private void init(Context context, AttributeSet attrs) {
         if (isInEditMode()) {
             return;
@@ -152,7 +153,7 @@ public class TabBar extends LinearLayout {
         initEvent();
         addView(root);
     }
-
+    
     private void initAttrs(Context context, AttributeSet attrs) {
         if (attrs != null) {
             TypedArray t = context.obtainStyledAttributes(attrs, R.styleable.TabBar);
@@ -180,28 +181,28 @@ public class TabBar extends LinearLayout {
             showText = t.getBoolean(R.styleable.TabBar_tb_showText, true);
             showUnderLine = t.getBoolean(R.styleable.TabBar_tb_showUnderline, false);
             autoIconColor = t.getBoolean(R.styleable.TabBar_tb_autoIconColor, false);
-
+            
             setVisible(mv0, showMarkView);
             setVisible(mv1, showMarkView);
             setVisible(mv2, showMarkView);
             setVisible(mv3, showMarkView);
             setVisible(mv4, showMarkView);
             setVisible(mv5, showMarkView);
-
+            
             setVisible(tv0, showText);
             setVisible(tv1, showText);
             setVisible(tv2, showText);
             setVisible(tv3, showText);
             setVisible(tv4, showText);
             setVisible(tv5, showText);
-
+            
             setVisible(iv0, showImg);
             setVisible(iv1, showImg);
             setVisible(iv2, showImg);
             setVisible(iv3, showImg);
             setVisible(iv4, showImg);
             setVisible(iv5, showImg);
-
+            
             textColorNormal = t.getColor(R.styleable.TabBar_tb_textColorNormal, 0x7f999999);
             textColorPress = t.getColor(R.styleable.TabBar_tb_textColorPress, 0xff000000);
             tabCount = t.getInt(R.styleable.TabBar_tb_tabCount, 5);
@@ -301,7 +302,7 @@ public class TabBar extends LinearLayout {
                                 }
                                 break;
                         }
-
+                        
                     }
                 } else {
                     throw new RuntimeException("Tab名称和Tab数量不一致");
@@ -312,7 +313,7 @@ public class TabBar extends LinearLayout {
             setTextSize(40, false);
         }
     }
-
+    
     public int getSelection() {
         return position;
     }
@@ -435,7 +436,7 @@ public class TabBar extends LinearLayout {
         this.pressIcons = iconResIds;
         return this;
     }
-
+    
     /**
      * Set the icon resource id when tab is normal.
      *
@@ -446,7 +447,7 @@ public class TabBar extends LinearLayout {
         this.normalIcons = iconResIds;
         return this;
     }
-
+    
     public TabBar setTextSize(int textSizePx, boolean autoSize) {
         int textSize = textSizePx;
         if (autoSize) {
@@ -460,7 +461,7 @@ public class TabBar extends LinearLayout {
         tv5.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
         return this;
     }
-
+    
     
     private TabBar setTextTopBottomMargin(int marginTop, int marginBottom, boolean autoSize) {
         int topSize = marginTop;
@@ -495,7 +496,7 @@ public class TabBar extends LinearLayout {
         tv5.setLayoutParams(lp5);
         return this;
     }
-
+    
     private TabBar setImgTopMargin(int marginTop, boolean autoSize) {
         int topSize = marginTop;
         if (autoSize) {
@@ -521,7 +522,7 @@ public class TabBar extends LinearLayout {
         iv5.setLayoutParams(lp5);
         return this;
     }
-
+    
     private TabBar setUnderlineHeight(int underlineHeight, boolean autoSize) {
         int size = underlineHeight;
         if (autoSize) {
@@ -547,12 +548,12 @@ public class TabBar extends LinearLayout {
         line5.setLayoutParams(lp5);
         return this;
     }
-
+    
     public TabBar setImageSize(int imageSize) {
         setImageSize(imageSize, true);
         return this;
     }
-
+    
     public TabBar setImageSize(int imageSize, boolean autoSize) {
         int size = imageSize;
         if (autoSize) {
@@ -584,7 +585,7 @@ public class TabBar extends LinearLayout {
         iv5.setLayoutParams(lp5);
         return this;
     }
-
+    
     public TabBar setMarkPointSize(int pointSizePx) {
         mv0.setPointSize(pointSizePx);
         mv1.setPointSize(pointSizePx);
@@ -594,7 +595,7 @@ public class TabBar extends LinearLayout {
         mv5.setPointSize(pointSizePx);
         return this;
     }
-
+    
     public TabBar setMarkTextSize(int textSizePx) {
         mv0.setTextSizeInPx(textSizePx);
         mv1.setTextSizeInPx(textSizePx);
@@ -604,7 +605,7 @@ public class TabBar extends LinearLayout {
         mv5.setTextSizeInPx(textSizePx);
         return this;
     }
-
+    
     public TabBar setMarkTextColor(int color) {
         mv0.setTextColor(color);
         mv1.setTextColor(color);
@@ -614,7 +615,7 @@ public class TabBar extends LinearLayout {
         mv5.setTextColor(color);
         return this;
     }
-
+    
     public TabBar setMarkTextColorRes(int colorRes) {
         mv0.setTextColorRes(colorRes);
         mv1.setTextColorRes(colorRes);
@@ -624,7 +625,7 @@ public class TabBar extends LinearLayout {
         mv5.setTextColorRes(colorRes);
         return this;
     }
-
+    
     public TabBar setMarkBgColor(int color) {
         mv0.setBgColor(color);
         mv1.setBgColor(color);
@@ -634,7 +635,7 @@ public class TabBar extends LinearLayout {
         mv5.setBgColor(color);
         return this;
     }
-
+    
     public TabBar setMarkBgColorRes(int colorRes) {
         mv0.setBgColorRes(colorRes);
         mv1.setBgColorRes(colorRes);
@@ -644,7 +645,7 @@ public class TabBar extends LinearLayout {
         mv5.setBgColorRes(colorRes);
         return this;
     }
-
+    
     public TabBar showMarkViewAt(int position) {
         switch (position) {
             case 0:
@@ -668,7 +669,7 @@ public class TabBar extends LinearLayout {
         }
         return this;
     }
-
+    
     public TabBar setMarkShapeAtPosition(int position, MarkView.MarkShape bgShape) {
         switch (position) {
             case 0:
@@ -692,7 +693,7 @@ public class TabBar extends LinearLayout {
         }
         return this;
     }
-
+    
     public TabBar setMarkNumberAtPosition(int position, int markNumber) {
         switch (position) {
             case 0:
@@ -716,7 +717,7 @@ public class TabBar extends LinearLayout {
         }
         return this;
     }
-
+    
     public TabBar setMaxMarkNumberAtPosition(int position, int maxMarkNumber) {
         switch (position) {
             case 0:
@@ -740,7 +741,7 @@ public class TabBar extends LinearLayout {
         }
         return this;
     }
-
+    
     public TabBar hideMarkViewAt(int position) {
         switch (position) {
             case 0:
@@ -764,7 +765,7 @@ public class TabBar extends LinearLayout {
         }
         return this;
     }
-
+    
     public void update() {
         mv0.update();
         mv1.update();
@@ -786,7 +787,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line0.setVisibility(VISIBLE);
                                     line0.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line1, false);
                                     setVisible2(line2, false);
                                     setVisible2(line3, false);
@@ -802,7 +803,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line1.setVisibility(VISIBLE);
                                     line1.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line0, false);
                                     setVisible2(line2, false);
                                     setVisible2(line3, false);
@@ -818,7 +819,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line2.setVisibility(VISIBLE);
                                     line2.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line0, false);
                                     setVisible2(line1, false);
                                     setVisible2(line3, false);
@@ -834,7 +835,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line3.setVisibility(VISIBLE);
                                     line3.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line0, false);
                                     setVisible2(line1, false);
                                     setVisible2(line2, false);
@@ -850,7 +851,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line4.setVisibility(VISIBLE);
                                     line4.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line0, false);
                                     setVisible2(line1, false);
                                     setVisible2(line2, false);
@@ -866,7 +867,7 @@ public class TabBar extends LinearLayout {
                                 if (showUnderLine) {
                                     line5.setVisibility(VISIBLE);
                                     line5.setBackgroundColor(textColorPress);
-
+                                    
                                     setVisible2(line0, false);
                                     setVisible2(line1, false);
                                     setVisible2(line2, false);
@@ -936,7 +937,7 @@ public class TabBar extends LinearLayout {
             tv3.setTextColor(position == 3 ? textColorPress : textColorNormal);
             tv4.setTextColor(position == 4 ? textColorPress : textColorNormal);
             tv5.setTextColor(position == 5 ? textColorPress : textColorNormal);
-
+            
             if (showUnderLine) {
                 line0.setBackgroundColor(position == 0 ? textColorPress : textColorNormal);
                 line1.setBackgroundColor(position == 1 ? textColorPress : textColorNormal);
@@ -944,7 +945,7 @@ public class TabBar extends LinearLayout {
                 line3.setBackgroundColor(position == 3 ? textColorPress : textColorNormal);
                 line4.setBackgroundColor(position == 4 ? textColorPress : textColorNormal);
                 line5.setBackgroundColor(position == 5 ? textColorPress : textColorNormal);
-
+                
                 setVisible2(line0, position == 0);
                 setVisible2(line1, position == 1);
                 setVisible2(line2, position == 2);
@@ -953,21 +954,21 @@ public class TabBar extends LinearLayout {
                 setVisible2(line5, position == 5);
             }
         }
-
+        
     }
-
+    
     private void setVisible(View view, boolean visible) {
         if (view != null) {
             view.setVisibility(visible ? VISIBLE : GONE);
         }
     }
-
+    
     private void setVisible2(View view, boolean visible) {
         if (view != null) {
             view.setVisibility(visible ? VISIBLE : INVISIBLE);
         }
     }
-
+    
     private void initEvent() {
         ll0.setOnClickListener(new OnClickListener() {
             @Override
@@ -1006,23 +1007,23 @@ public class TabBar extends LinearLayout {
             }
         });
     }
-
+    
     public RelativeLayout getLl0() {
         return ll0;
     }
-
+    
     public RelativeLayout getLl1() {
         return ll1;
     }
-
+    
     public RelativeLayout getLl2() {
         return ll2;
     }
-
+    
     public RelativeLayout getLl3() {
         return ll3;
     }
-
+    
     public RelativeLayout getLl4() {
         return ll4;
     }
@@ -1065,7 +1066,7 @@ public class TabBar extends LinearLayout {
         this.position = position;
         update();
     }
-
+    
     public void setOnTabBarClickListener(OnTabBarClick onTabBarClick) {
         this.onTabBarClick = onTabBarClick;
     }
@@ -1129,4 +1130,25 @@ public class TabBar extends LinearLayout {
         return this;
     }
     
+    /**
+     * 设置所有文字的字体
+     *
+     * @param typeface 字体
+     */
+    public void setTypeface(Typeface typeface) {
+        if (typeface == null) {
+            return;
+        }
+        tv0.setTypeface(typeface);
+        tv1.setTypeface(typeface);
+        tv2.setTypeface(typeface);
+        tv3.setTypeface(typeface);
+        tv4.setTypeface(typeface);
+        tv5.setTypeface(typeface);
+        mv0.setTypeface(typeface).update();
+        mv1.setTypeface(typeface).update();
+        mv2.setTypeface(typeface).update();
+        mv3.setTypeface(typeface).update();
+        mv4.setTypeface(typeface).update();
+    }
 }

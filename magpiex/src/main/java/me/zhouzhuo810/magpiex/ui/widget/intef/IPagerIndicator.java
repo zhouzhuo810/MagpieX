@@ -40,7 +40,7 @@ public interface IPagerIndicator {
      * @param position 位置
      * @param title    标题
      */
-    Indicator updateText(int position, String title);
+    Indicator updateText(int position, CharSequence title);
     
     /**
      * 动态更新文字

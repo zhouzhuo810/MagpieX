@@ -3,6 +3,7 @@ package me.zhouzhuo810.magpiex.ui.widget;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -102,7 +103,7 @@ public class TitleBar extends RelativeLayout {
             }
         });
     }
-
+    
     /**
      * 只设置右边按钮点击事件
      *
@@ -402,5 +403,19 @@ public class TitleBar extends RelativeLayout {
      */
     public MarkView getMvRight() {
         return mvRight;
+    }
+    
+    /**
+     * 设置字体
+     */
+    public void setTypeface(Typeface typeface) {
+        if (typeface == null) {
+            return;
+        }
+        tvTitle.setTypeface(typeface);
+        tvLeft.setTypeface(typeface);
+        tvRight.setTypeface(typeface);
+        mvLeft.setTypeface(typeface).update();
+        mvRight.setTypeface(typeface).update();
     }
 }

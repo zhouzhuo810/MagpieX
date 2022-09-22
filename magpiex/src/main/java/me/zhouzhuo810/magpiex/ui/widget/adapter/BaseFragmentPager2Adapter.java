@@ -19,42 +19,42 @@ import me.zhouzhuo810.magpiex.ui.widget.intef.IResProvider;
  */
 public abstract class BaseFragmentPager2Adapter extends FragmentStateAdapter implements IResProvider {
     
-    private List<String> titles;
+    private List<CharSequence> titles;
     
-    public BaseFragmentPager2Adapter(FragmentActivity activity, String[] titles) {
+    public BaseFragmentPager2Adapter(FragmentActivity activity, CharSequence[] titles) {
         super(activity);
         if (titles != null) {
             this.titles = Arrays.asList(titles);
         }
     }
     
-    public BaseFragmentPager2Adapter(FragmentActivity activity, List<String> titles) {
+    public BaseFragmentPager2Adapter(FragmentActivity activity, List<CharSequence> titles) {
         super(activity);
         this.titles = titles;
     }
     
-    public BaseFragmentPager2Adapter(Fragment fragment, String[] titles) {
+    public BaseFragmentPager2Adapter(Fragment fragment, CharSequence[] titles) {
         super(fragment);
         if (titles != null) {
             this.titles = Arrays.asList(titles);
         }
     }
     
-    public BaseFragmentPager2Adapter(Fragment fragment, List<String> titles) {
+    public BaseFragmentPager2Adapter(Fragment fragment, List<CharSequence> titles) {
         super(fragment);
         this.titles = titles;
     }
     
-    public List<String> getTitles() {
+    public List<CharSequence> getTitles() {
         return titles;
     }
     
-    public void setTitles(List<String> titles) {
+    public void setTitles(List<CharSequence> titles) {
         this.titles = titles;
     }
     
     
-    public void setPageTitle(int position, String title) {
+    public void setPageTitle(int position, CharSequence title) {
         if (position >= 0 && titles != null && position < titles.size()) {
             titles.set(position, title);
             notifyDataSetChanged();

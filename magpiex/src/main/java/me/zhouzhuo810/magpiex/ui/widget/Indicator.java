@@ -6,6 +6,7 @@ import android.database.DataSetObserver;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.AttributeSet;
@@ -355,7 +356,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     }
     
     @Override
-    public Indicator updateText(int position, String title) {
+    public Indicator updateText(int position, CharSequence title) {
         if (mViewPager == null) {
             return this;
         }
@@ -974,6 +975,32 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             case TabWithIconAndText:
                 selectIconAndText(index);
                 break;
+        }
+    }
+    
+    /**
+     * 设置字体
+     *
+     * @param typeface 字体
+     */
+    public void setTypeface(Typeface typeface) {
+        if (typeface == null) {
+            return;
+        }
+        if (mIndicatorContainer != null) {
+            for (int i = 0; i < mIndicatorContainer.getChildCount(); i++) {
+                View childAt = mIndicatorContainer.getChildAt(i);
+                if (childAt instanceof TextView) {
+                    ((TextView) childAt).setTypeface(typeface);
+                } else if (childAt instanceof ViewGroup) {
+                    for (int i1 = 0; i1 < ((ViewGroup) childAt).getChildCount(); i1++) {
+                        View childAt1 = ((ViewGroup) childAt).getChildAt(i1);
+                        if (childAt1 instanceof TextView) {
+                            ((TextView) childAt1).setTypeface(typeface);
+                        }
+                    }
+                }
+            }
         }
     }
     
