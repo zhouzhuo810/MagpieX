@@ -1,5 +1,6 @@
 > 2.2.9
-- 更新 ByteUtil 和 DrawableUtil
+- Indicator、Indicator2 支持title String 改成 CharSequence；
+- Indicator、Indicator2、TabBar、TitleBar、MarkView 都添加 setTypeface 方法；
 
 > 2.2.8
 - 更新 ByteUtil 和 DrawableUtil
