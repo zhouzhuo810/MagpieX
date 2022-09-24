@@ -63,17 +63,37 @@ public abstract class BaseApplication extends Application {
         }
     }
     
+    /**
+     * 建议返回是否同意隐私协议
+     *
+     * @return 是否
+     */
+    abstract boolean shouldConfigWebView();
+    
     private void configWebViewProcessSuffix() throws RuntimeException {
+        // FIXME by 周卓 时间：2022/9/24 11:40 为了保证用于同意隐私协议之前不获取进程和写入文件数据
+        if (!shouldConfigWebView()) {
+            return;
+        }
+        configWebViewProcessSuffix(this);
+    }
+    
+    /**
+     * 首次同意隐私协议之后建议主动调用此方法
+     *
+     * @param context Application
+     */
+    public static void configWebViewProcessSuffix(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            String processName = getProcessName(this);
-            String packageName = getPackageName();
+            String processName = getProcessName(context);
+            String packageName = context.getPackageName();
             if (!packageName.equals(processName)) {
                 WebView.setDataDirectorySuffix(processName);
             }
         }
     }
     
-    private String getProcessName(Context context) {
+    private static String getProcessName(Context context) {
         if (context == null) {
             return null;
         }

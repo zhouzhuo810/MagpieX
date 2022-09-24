@@ -1,3 +1,6 @@
+> 2.3.0
+- BaseApplication 增加是否配置WebView的方法，否则可能隐私不合规；
+
 > 2.2.9
 - Indicator、Indicator2 支持title String 改成 CharSequence；
 - Indicator、Indicator2、TabBar、TitleBar、MarkView 都添加 setTypeface 方法；
