@@ -68,7 +68,7 @@ public abstract class BaseApplication extends Application {
      *
      * @return 是否
      */
-    abstract boolean shouldConfigWebView();
+    protected abstract boolean shouldConfigWebView();
     
     private void configWebViewProcessSuffix() throws RuntimeException {
         // FIXME by 周卓 时间：2022/9/24 11:40 为了保证用于同意隐私协议之前不获取进程和写入文件数据

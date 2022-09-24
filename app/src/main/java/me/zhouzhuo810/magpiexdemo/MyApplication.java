@@ -44,6 +44,11 @@ public class MyApplication extends BaseApplication {
         //        initCrash();
     }
     
+    @Override
+    protected boolean shouldConfigWebView() {
+        return true;
+    }
+    
     
     public static MyApplication getInstance() {
         return instance;
