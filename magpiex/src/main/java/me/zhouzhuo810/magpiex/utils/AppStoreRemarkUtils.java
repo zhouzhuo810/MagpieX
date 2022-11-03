@@ -2,6 +2,7 @@ package me.zhouzhuo810.magpiex.utils;
 
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.text.TextUtils;
 
 /**
@@ -37,4 +38,30 @@ public class AppStoreRemarkUtils {
         }
     }
     
+    /**
+     * 获取当前手机系统对应的默认应用商店名称
+     *
+     * @return 没有匹配则返回null
+     */
+    public static String getDefStorePackageName() {
+        String manufacturer = Build.MANUFACTURER;
+        String pgk = null;
+        if (manufacturer != null) {
+            switch (manufacturer.toLowerCase()) {
+                case "huawei":
+                    pgk = "com.huawei.appmarket";
+                    break;
+                case "xiaomi":
+                    pgk = "com.xiaomi.market";
+                    break;
+                case "oppo":
+                    pgk = "com.oppo.market";
+                    break;
+                case "vivo":
+                    pgk = "com.bbk.appstore";
+                    break;
+            }
+        }
+        return pgk;
+    }
 }

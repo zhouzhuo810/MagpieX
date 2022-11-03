@@ -7,6 +7,9 @@ import android.util.Base64;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+import androidx.annotation.RequiresApi;
 
 /**
  * <pre>
@@ -107,6 +110,17 @@ public final class EncodeUtil {
     }
     
     /**
+     * Base64 编码
+     *
+     * @param input 要编码的字节数组
+     * @return Base64 编码后的字符串
+     */
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static String base64Encode2String(String input) {
+        return Base64.encodeToString(input.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+    }
+    
+    /**
      * Base64 解码
      *
      * @param input 要解码的字符串
@@ -114,6 +128,17 @@ public final class EncodeUtil {
      */
     public static byte[] base64Decode(final String input) {
         return Base64.decode(input, Base64.NO_WRAP);
+    }
+    
+    /**
+     * Base64 解码
+     *
+     * @param input 要解码的字符串
+     * @return Base64 解码后的字符串
+     */
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static String base64Decode2String(final String input) {
+        return new String(Base64.decode(input, Base64.NO_WRAP), StandardCharsets.UTF_8);
     }
     
     /**
