@@ -80,6 +80,10 @@ public class MIME {
      */
     public static final String WAV = "audio/wav";
     /**
+     * .apk
+     */
+    public static final String APK = "application/vnd.android.package-archive";
+    /**
      * 未知
      */
     public static final String UNKNOWN = "application/octet-stream";

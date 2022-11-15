@@ -9,6 +9,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -77,8 +78,15 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     private int tabPadding = 24;
     private int tabIconSize = 80;
     
+    //固定tab宽度相关参数
+    private int fixedTabWidth = -1;
+    private int fixedTabMaxLines = 1;
+    private boolean fixedTabEllipseEnd = true;
+    private FixedTabGravity fixedTabGravity = FixedTabGravity.CENTER;
+    
     private LinearLayout.LayoutParams defaultTabLayoutParams;
     private LinearLayout.LayoutParams expandedTabLayoutParams;
+    private LinearLayout.LayoutParams fixedTabWidthParams;
     
     private int currentPosition = 0;
     private float currentPositionOffset = 0f;
@@ -95,6 +103,10 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     
     public enum TabOrientation {
         VERTICAL, HORIZONTAL
+    }
+    
+    public enum FixedTabGravity {
+        CENTER, LEFT, RIGHT
     }
     
     public Indicator(Context context) {
@@ -158,6 +170,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             tabRoundBgColor = a.getColor(R.styleable.Indicator_i_roundBgColor, 0xff438cff);
             horizontalHideIconMode = a.getBoolean(R.styleable.Indicator_i_tabIsHorizontalHideIcon, false);
             
+            fixedTabWidth = a.getDimensionPixelSize(R.styleable.Indicator_i_fixed_tab_width, -1);
+            fixedTabEllipseEnd = a.getBoolean(R.styleable.Indicator_i_fixed_tab_ellipse_end, true);
+            fixedTabMaxLines = a.getInteger(R.styleable.Indicator_i_fixed_tab_text_max_lines, 1);
+            int fixedGravityInt = a.getInt(R.styleable.Indicator_i_fixed_tab_gravity, 0);
+            
             if (isNeedScaleInPx && !isInEditMode()) {
                 selectPointSize = SimpleUtil.getScaledValue(selectPointSize);
                 unSelectPointSize = SimpleUtil.getScaledValue(unSelectPointSize);
@@ -171,6 +188,18 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 tabIconSize = SimpleUtil.getScaledValue(tabIconSize);
                 gapLineWidth = SimpleUtil.getScaledValue(gapLineWidth);
                 gapLinePadding = SimpleUtil.getScaledValue(gapLinePadding);
+                fixedTabWidth = SimpleUtil.getScaledValue(fixedTabWidth);
+            }
+            switch (fixedGravityInt) {
+                case 0:
+                    fixedTabGravity = FixedTabGravity.CENTER;
+                    break;
+                case 1:
+                    fixedTabGravity = FixedTabGravity.LEFT;
+                    break;
+                case 2:
+                    fixedTabGravity = FixedTabGravity.RIGHT;
+                    break;
             }
             
             switch (indicatorInt) {
@@ -244,6 +273,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     private void initParams() {
         defaultTabLayoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
         expandedTabLayoutParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.0f);
+        fixedTabWidthParams = new LinearLayout.LayoutParams(fixedTabWidth, ViewGroup.LayoutParams.MATCH_PARENT);
     }
     
     @Override
@@ -757,9 +787,13 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 tv.setIncludeFontPadding(false);
                 tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, tabTextSizeUnSelect);
                 tv.setText(mViewPager.getAdapter().getPageTitle(i));
+                tv.setMaxLines(fixedTabMaxLines);
+                tv.setEllipsize(fixedTabEllipseEnd ? TextUtils.TruncateAt.END : null);
                 
                 LinearLayout ll = new LinearLayout(getContext());
-                ll.setGravity(Gravity.CENTER);
+                ll.setGravity(fixedTabGravity == FixedTabGravity.CENTER ? Gravity.CENTER :
+                    fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
+                    Gravity.END | Gravity.CENTER_VERTICAL);
                 if (tabTextIconOrientation == TabOrientation.VERTICAL) {
                     ll.setOrientation(LinearLayout.VERTICAL);
                 } else {
@@ -779,7 +813,8 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                         }
                     }
                 });
-                mIndicatorContainer.addView(ll, i, shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
+                mIndicatorContainer.addView(ll, i,
+                    fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
             }
         }
     }
@@ -800,7 +835,9 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 iv.setImageResource(icon);
                 
                 LinearLayout ll = new LinearLayout(getContext());
-                ll.setGravity(Gravity.CENTER);
+                ll.setGravity(fixedTabGravity == FixedTabGravity.CENTER ? Gravity.CENTER :
+                    fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
+                        Gravity.END | Gravity.CENTER_VERTICAL);
                 ll.addView(iv, 0, ivParams);
                 ll.setPadding(tabPadding, 0, tabPadding, 0);
                 final int finalI = i;
@@ -818,7 +855,8 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                     defaultTabLayoutParams.leftMargin = tabPadding;
                     defaultTabLayoutParams.rightMargin = tabPadding;
                 }
-                mIndicatorContainer.addView(ll, i, shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
+                mIndicatorContainer.addView(ll, i,
+                    fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
             }
         }
         
@@ -834,8 +872,12 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 TextView tv = new TextView(getContext());
                 tv.setFocusable(true);
                 tv.setClickable(true);
-                tv.setGravity(Gravity.CENTER);
+                tv.setGravity(fixedTabGravity == FixedTabGravity.CENTER ? Gravity.CENTER :
+                    fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
+                        Gravity.END | Gravity.CENTER_VERTICAL);
                 tv.setIncludeFontPadding(false);
+                tv.setMaxLines(fixedTabMaxLines);
+                tv.setEllipsize(fixedTabEllipseEnd ? TextUtils.TruncateAt.END : null);
                 tv.setText(mViewPager.getAdapter().getPageTitle(i));
                 final int finalI = i;
                 tv.setOnClickListener(new OnClickListener() {
@@ -850,7 +892,8 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 });
                 tv.setPadding(tabPadding, 0, tabPadding, 0);
                 
-                mIndicatorContainer.addView(tv, i, shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
+                mIndicatorContainer.addView(tv, i,
+                    fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
             }
         }
     }

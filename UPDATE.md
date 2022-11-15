@@ -1,14 +1,22 @@
-> 2.3.0
+> 2.3.1
+
+- Indicator 和 Indicator2 支持设置固定的宽度；
+
+> > 2.3.0
+
 - BaseApplication 增加是否配置WebView的方法，否则可能隐私不合规；
 
 > 2.2.9
+
 - Indicator、Indicator2 支持title String 改成 CharSequence；
 - Indicator、Indicator2、TabBar、TitleBar、MarkView 都添加 setTypeface 方法；
 
 > 2.2.8
+
 - 更新 ByteUtil 和 DrawableUtil
 
 > 2.2.7
+
 - 修复 ShineTextView 原来颜色获取不正确问题；
 
 > 2.2.6
@@ -48,7 +56,7 @@
 > - 新增MaxHeightRecyclerView控件；
 
 > 2.1.5
-> - 修复RvBaseAdapter数组越界问题； 
+> - 修复RvBaseAdapter数组越界问题；
 
 > 2.1.4
 > - 修改Indicator的`updateText`方法
@@ -87,7 +95,7 @@
 
 > 2.0.5
 > - BottomSheet 对话框样式调整。
-> - 权限框架改成 XXPermissions 
+> - 权限框架改成 XXPermissions
 
 > 2.0.4
 > - Indicator 解除单行限制。
@@ -154,6 +162,7 @@
 
 > 1.8.3
 > - 屏幕适配支持开关，详见BaseUtil；
+
 ```
  /**
      * 设置屏幕适配是否开启
@@ -330,51 +339,65 @@
 >- 修复`CopyNoticeInterceptor`和`ShareNoticeInterceptor`点击不同通知获取通知内容不对应问题；
 
 > 1.3.0
-- 修复嵌套Fragment，如果父Fragment HIDDEN后再恢复，子Fragment只恢复了最后一次可见的界面，其它子Fragment在父Fragment HIDDEN之前也是Show状态界面未恢复Bug
+
+- 修复嵌套Fragment，如果父Fragment HIDDEN后再恢复，子Fragment只恢复了最后一次可见的界面，其它子Fragment在父Fragment
+  HIDDEN之前也是Show状态界面未恢复Bug
 
 > 1.2.9
+
 - 修复屏幕适配横竖屏切换适配出错问题；
 
 > 1.2.8
+
 - 修复BaseFragment的setUserVisibleHint调用错误问题；
 - 修复appcompat库升级版本导致多语言切换问题，暂时降版本；
 
 > 1.2.7
+
 - 修改TitleBar，移除RlLef他和RlRight；
 
 > 1.2.6
+
 - PackageUtil支持获取版本号和版本名称；
 
 > 1.2.5
+
 - BaseFragment拦截RootView的触摸事件；
 
 > 1.2.4
+
 - 新增NumberUtil；
 
 > 1.2.3
+
 - 修改OneProgressDialog显示时屏幕常亮；
 - 修改TabBar支持6个；
 
 > 1.2.2 (Published)
+
 - 修改BaseFragment部分逻辑；
 
 > 1.2.1 (Published)
+
 - 修改BaseFragment部分逻辑；
 - 修改文本对话框对齐方式规则；
 - 添加线程池工具类；
 
+> > 1.2.0 (Published)
 
->> 1.2.0 (Published)
 - 修改对话框回收逻辑；
 - 优化键盘工具类，和文件工具类；
 
 > 1.1.9 (Published)
+
 - 修改KeyboardUtil；
 
 > 1.1.7 (Published)
+
 - 修改BaseFragment逻辑；
 
 > 1.1.6 (Published)
+
 - 更改initView顺序，升级ToastUtils；
 
 > 1.1.5 (Published)

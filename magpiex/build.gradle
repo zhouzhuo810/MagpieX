@@ -8,8 +8,8 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 31
-        versionCode 59
-        versionName "6.8"
+        versionCode 60
+        versionName "6.9"
     }
 
     buildTypes {
@@ -41,7 +41,7 @@ afterEvaluate {
                 // You can then customize attributes of the publication as shown below.
                 groupId = 'com.gitee.zhouzhuo0810'
                 artifactId = 'MagpieX'
-                version = '2.2.4'
+                version = '2.3.1'
             }
         }
     }
@@ -79,7 +79,7 @@ dependencies {
 //    api 'me.jessyan:progressmanager:1.5.0'
     api 'com.github.JessYanCoding:ProgressManager:v1.5.0'
     //ToastUtils
-    api 'com.github.getActivity:ToastUtils:10.5'
+    api 'com.github.getActivity:ToastUtils:11.2'
     //ConstraintLayout
     api 'androidx.constraintlayout:constraintlayout:2.1.0'
     //XXPermissions

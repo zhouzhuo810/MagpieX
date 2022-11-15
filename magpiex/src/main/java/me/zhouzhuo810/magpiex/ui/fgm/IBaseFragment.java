@@ -27,7 +27,8 @@ public interface IBaseFragment {
     
     /**
      * 代替{@code rootView.findViewById()};
-     * @param id viewId
+     *
+     * @param id  viewId
      * @param <T> ViewType
      * @return View
      */

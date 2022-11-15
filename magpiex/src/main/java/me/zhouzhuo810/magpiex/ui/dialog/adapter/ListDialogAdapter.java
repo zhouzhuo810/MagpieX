@@ -1,9 +1,6 @@
 package me.zhouzhuo810.magpiex.ui.dialog.adapter;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.widget.TextView;
 
@@ -13,8 +10,6 @@ import java.util.List;
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
 import me.zhouzhuo810.magpiex.ui.widget.intef.IListDialogProvider;
-import me.zhouzhuo810.magpiex.utils.DrawableUtil;
-import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 
 /**
  * 列表对话框适配器

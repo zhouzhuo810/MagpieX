@@ -21,7 +21,6 @@ import me.zhouzhuo810.magpiex.ui.dialog.OneBtnProgressDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.TwoBtnEditDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.TwoBtnTextDialog;
 import me.zhouzhuo810.magpiex.ui.fgm.BaseFragment;
-import me.zhouzhuo810.magpiex.ui.widget.intef.IBottomSheetProvider;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 
 /**

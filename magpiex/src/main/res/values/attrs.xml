@@ -143,6 +143,21 @@
             <enum name="tab_with_icon_and_text" value="3" />
         </attr>
 
+        <!-- 固定tab的宽度 -->
+        <attr name="i_fixed_tab_width" format="dimension|reference" />
+        <!-- 固定tab文字最大行数，默认1行 -->
+        <attr name="i_fixed_tab_text_max_lines" format="integer" />
+        <!-- 固定tab文字超出宽度是否显示省略号 -->
+        <attr name="i_fixed_tab_ellipse_end" format="boolean" />
+        <!-- 固定tab的对其方式 -->
+        <attr name="i_fixed_tab_gravity" format="enum">
+            <!-- 居中对齐 -->
+            <enum name="center" value="0" />
+            <!-- 居左对齐 -->
+            <enum name="left" value="1" />
+            <!-- 居右对齐 -->
+            <enum name="right" value="2" />
+        </attr>
         <!-- 选中时的文字大小 -->
         <attr name="i_selectTabTextSize" format="dimension|reference" />
         <!-- 选中时的文字颜色 -->
@@ -220,6 +235,21 @@
             <enum name="tab_with_icon_and_text" value="3" />
         </attr>
 
+        <!-- 固定tab的宽度 -->
+        <attr name="i2_fixed_tab_width" format="dimension|reference" />
+        <!-- 固定tab文字最大行数，默认1行 -->
+        <attr name="i2_fixed_tab_text_max_lines" format="integer" />
+        <!-- 固定tab文字超出宽度是否显示省略号 -->
+        <attr name="i2_fixed_tab_ellipse_end" format="boolean" />
+        <!-- 固定tab的对其方式 -->
+        <attr name="i2_fixed_tab_gravity" format="enum">
+            <!-- 居中对齐 -->
+            <enum name="center" value="0" />
+            <!-- 居左对齐 -->
+            <enum name="left" value="1" />
+            <!-- 居右对齐 -->
+            <enum name="right" value="2" />
+        </attr>
         <!-- 选中时的文字大小 -->
         <attr name="i2_selectTabTextSize" format="dimension|reference" />
         <!-- 选中时的文字颜色 -->

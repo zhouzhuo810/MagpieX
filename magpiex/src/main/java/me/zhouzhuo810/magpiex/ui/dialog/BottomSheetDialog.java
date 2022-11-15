@@ -3,9 +3,7 @@ package me.zhouzhuo810.magpiex.ui.dialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -25,9 +23,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.ui.adapter.RvBaseAdapter;
 import me.zhouzhuo810.magpiex.ui.dialog.adapter.BottomListDialogAdapter;
-import me.zhouzhuo810.magpiex.ui.dialog.adapter.ListDialogAdapter;
-import me.zhouzhuo810.magpiex.ui.widget.intef.IBottomSheetProvider;
-import me.zhouzhuo810.magpiex.utils.DrawableUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 
 /**

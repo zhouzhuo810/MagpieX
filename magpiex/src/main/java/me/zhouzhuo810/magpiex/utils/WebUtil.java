@@ -1,5 +1,7 @@
 package me.zhouzhuo810.magpiex.utils;
 
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -16,14 +18,35 @@ public class WebUtil {
      * @param url     链接
      * @return 是否成功
      */
-    public static boolean openUrl(Context context, String title, String url) {
+    @SuppressLint("QueryPermissionsNeeded")
+    public static boolean openUrl(Context context, String title, String url, boolean choose) {
         final Intent intent = new Intent();
         intent.setAction(Intent.ACTION_VIEW);
         intent.setData(Uri.parse(url));
         if (intent.resolveActivity(context.getPackageManager()) != null) {
-            context.startActivity(Intent.createChooser(intent, title));
+            context.startActivity(choose ? Intent.createChooser(intent, title) : intent);
             return true;
         } else {
+            return false;
+        }
+    }
+    
+    /**
+     * 使用默认浏览器打开链接
+     *
+     * @param context Context
+     * @param url     链接
+     * @return 是否成功
+     */
+    public static boolean openUrl(Context context, String url) {
+        final Intent intent = new Intent();
+        intent.setAction(Intent.ACTION_VIEW);
+        intent.setData(Uri.parse(url));
+        try {
+            context.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            e.printStackTrace();
             return false;
         }
     }

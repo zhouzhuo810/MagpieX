@@ -17,28 +17,28 @@ import me.zhouzhuo810.magpiex.ui.widget.map.view.MapTextView;
  * 地图Adapter
  */
 public class MapAdapter extends RecyclerView.Adapter<MapAdapter.MapViewHolder> {
-
+    
     private Context mContext;
     private List<MapTextRectEntity> mRects;
-
+    
     public MapAdapter(Context context, List<MapTextRectEntity> rects) {
         this.mContext = context;
         this.mRects = rects;
     }
-
+    
     @NonNull
     @Override
     public MapViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         MapTextRectEntity entity = mRects.get(viewType);
         if (entity.getOrientation() == MapTextView.EMPTY) {
             return new MapViewHolder(
-                    new MapTextView(mContext, entity.rim.width(), entity.rim.height(), entity.getTextSize(), entity.getBorderWidthPx(), entity.getShiningDuration()));
+                new MapTextView(mContext, entity.rim.width(), entity.rim.height(), entity.getTextSize(), entity.getBorderWidthPx(), entity.getShiningDuration()));
         } else {
             return new MapViewHolder(
-                    new MapTextView(mContext, entity.rim.width(), entity.rim.height(), entity.getOrientation(), entity.getTextSize(), entity.getBorderWidthPx(), entity.getShiningDuration()));
+                new MapTextView(mContext, entity.rim.width(), entity.rim.height(), entity.getOrientation(), entity.getTextSize(), entity.getBorderWidthPx(), entity.getShiningDuration()));
         }
     }
-
+    
     @Override
     public void onBindViewHolder(@NonNull MapViewHolder holder, int position) {
         MapTextRectEntity entity = mRects.get(position);
@@ -53,19 +53,19 @@ public class MapAdapter extends RecyclerView.Adapter<MapAdapter.MapViewHolder> {
             }
         }
     }
-
+    
     @Override
     public int getItemViewType(int position) {
         return position;
     }
-
+    
     @Override
     public int getItemCount() {
         return mRects.size();
     }
-
+    
     public static class MapViewHolder extends RecyclerView.ViewHolder {
-
+        
         public MapViewHolder(View itemView) {
             super(itemView);
         }
