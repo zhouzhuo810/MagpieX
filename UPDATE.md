@@ -1,3 +1,7 @@
+> 2.3.2
+
+- Indicator 和 Indicator2 支持兼容水平方向padding；
+
 > 2.3.1
 
 - Indicator 和 Indicator2 支持设置固定的宽度；

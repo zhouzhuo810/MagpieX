@@ -301,10 +301,11 @@ public class Indicator2 extends HorizontalScrollView implements IPagerIndicator2
     
     private void drawGapLine(Canvas canvas) {
         if (mViewPager2 != null) {
+            int paddingStart = getPaddingStart();
             for (int i = 0; i < mIndicatorContainer.getChildCount() - 1; i++) {
                 View item = getItem(i);
                 if (item != null) {
-                    float lineLeft = item.getRight() - gapLineWidth / 2.0f;
+                    float lineLeft = item.getRight() - gapLineWidth / 2.0f + paddingStart;
                     float topY = item.getTop() + gapLinePadding;
                     float bottomY = item.getBottom() - gapLinePadding;
                     canvas.drawRect(lineLeft, topY, lineLeft + gapLineWidth, bottomY, gapLinePaint);
@@ -316,15 +317,16 @@ public class Indicator2 extends HorizontalScrollView implements IPagerIndicator2
     private void drawUnderline(Canvas canvas) {
         if (mViewPager2 != null) {
             View currentTab = getItem(currentPosition);
+            int paddingStart = getPaddingStart();
             if (currentTab != null) {
-                float lineLeft = currentTab.getLeft() + underlinePadding;
-                float lineRight = currentTab.getRight() - underlinePadding;
+                float lineLeft = currentTab.getLeft() + underlinePadding + paddingStart;
+                float lineRight = currentTab.getRight() - underlinePadding + paddingStart;
                 
                 // if there is an offset, start interpolating left and right coordinates between current and next tab
                 if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
                     View nextTab = getItem(currentPosition + 1);
-                    final float nextTabLeft = nextTab.getLeft() + underlinePadding;
-                    final float nextTabRight = nextTab.getRight() - underlinePadding;
+                    final float nextTabLeft = nextTab.getLeft() + underlinePadding + paddingStart;
+                    final float nextTabRight = nextTab.getRight() - underlinePadding + paddingStart;
                     
                     lineLeft = (currentPositionOffset * nextTabLeft + (1f - currentPositionOffset) * lineLeft);
                     lineRight = (currentPositionOffset * nextTabRight + (1f - currentPositionOffset) * lineRight);
@@ -336,16 +338,17 @@ public class Indicator2 extends HorizontalScrollView implements IPagerIndicator2
     
     private void drawRoundBg(Canvas canvas) {
         if (mViewPager2 != null) {
+            int paddingStart = getPaddingStart();
             View currentTab = getItem(currentPosition);
             if (currentTab != null) {
-                float lineLeft = currentTab.getLeft();
-                float lineRight = currentTab.getRight();
+                float lineLeft = currentTab.getLeft() + paddingStart;
+                float lineRight = currentTab.getRight() + paddingStart;
                 
                 // if there is an offset, start interpolating left and right coordinates between current and next tab
                 if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
                     View nextTab = getItem(currentPosition + 1);
-                    final float nextTabLeft = nextTab.getLeft();
-                    final float nextTabRight = nextTab.getRight();
+                    final float nextTabLeft = nextTab.getLeft() + paddingStart;
+                    final float nextTabRight = nextTab.getRight() + paddingStart;
                     
                     lineLeft = (currentPositionOffset * nextTabLeft + (1f - currentPositionOffset) * lineLeft);
                     lineRight = (currentPositionOffset * nextTabRight + (1f - currentPositionOffset) * lineRight);
@@ -586,11 +589,13 @@ public class Indicator2 extends HorizontalScrollView implements IPagerIndicator2
         
         View selectedChild = getItem(position);
         if (selectedChild != null) {
+            int paddingStart = getPaddingStart();
+            
             int selectedWidth = selectedChild.getWidth();
             View nextChild = position + 1 < mIndicatorContainer.getChildCount() ? mIndicatorContainer.getChildAt(position + 1) : null;
             int nextWidth = nextChild != null ? nextChild.getWidth() : 0;
             int scrollOffset = (int) ((float) (selectedWidth + nextWidth) * 0.5F * offset);
-            int newScrollX = selectedChild.getLeft() + selectedWidth / 2 - this.getWidth() / 2 + scrollOffset;
+            int newScrollX = selectedChild.getLeft() + selectedWidth / 2 - this.getWidth() / 2 + scrollOffset + paddingStart;
             
             if (newScrollX != lastScrollX) {
                 lastScrollX = newScrollX;
