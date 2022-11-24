@@ -45,14 +45,14 @@
         app:i2_indicator_type="tab_with_text"
         app:i2_isNeedScaleInPx="true"
         app:i2_normalTabTextSize="@dimen/base_indicator_text_size_normal"
-        app:i2_fixed_tab_width="216px"
-        app:i2_fixed_tab_gravity="left"
+        app:i2_tabNames="@array/tab_names2"
         app:i2_selectTabTextColor="@color/colorPrimary"
         app:i2_selectTabTextSize="@dimen/base_indicator_text_size_select"
         app:i2_shouldTabExpand="false"
         app:i2_showUnderline="true"
         app:i2_tabIconSize="@dimen/base_indicator_icon_size"
         app:i2_underlineColor="@color/colorPrimary"
+        app:i2_underlineFixedWidth="150px"
         app:i2_underlineHeight="@dimen/base_indicator_underline_height" />
 
     <me.zhouzhuo810.magpiex.ui.widget.Indicator2
@@ -78,6 +78,7 @@
         android:layout_marginEnd="40px"
         app:i2_indicator_type="tab_with_text"
         app:i2_isNeedScaleInPx="true"
+        app:i2_tabNames="@array/tab_names2"
         app:i2_normalTabTextSize="@dimen/base_indicator_text_size_normal"
         app:i2_roundBgColor="@color/colorPrimary"
         app:i2_selectTabTextColor="@color/colorWhite"

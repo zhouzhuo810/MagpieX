@@ -86,9 +86,16 @@ public class PagerActivity extends BaseActivity {
         });
         indicator.setViewPager(viewPager);
         indicator2.setViewPager(viewPager);
-        indicator3.setViewPager(viewPager);
+        // indicator3.setViewPager(viewPager);
         indicator4.setViewPager(viewPager);
-        indicator5.setViewPager(viewPager);
+        // indicator5.setViewPager(viewPager);
+    
+        indicator3.setOnItemClickListener((tv, iv, position, changed) -> {
+            if (changed) {
+                viewPager.setCurrentItem(position);
+            }
+        });
+        
     }
     
     @Override

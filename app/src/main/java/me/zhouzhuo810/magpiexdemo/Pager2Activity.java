@@ -88,9 +88,9 @@ public class Pager2Activity extends BaseActivity {
         });
         indicator.setViewPager2(viewPager);
         indicator2.setViewPager2(viewPager);
-        indicator3.setViewPager2(viewPager);
+        // indicator3.setViewPager2(viewPager);
         indicator4.setViewPager2(viewPager);
-        indicator5.setViewPager2(viewPager);
+        // indicator5.setViewPager2(viewPager);
     }
     
     @Override

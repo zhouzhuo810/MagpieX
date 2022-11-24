@@ -69,6 +69,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     private int tabIconTextMargin = 10;
     private int tabTextSizeSelect = 40;
     private int underlineHeight = 10;
+    private int underlineFixedWidth = -1;
     private int underlinePadding = 0;
     private int underlineColor = 0xff438cff;
     private int tabBgNormalId;
@@ -99,6 +100,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     private DataSetObserver mDataSetObserver;
     
     private NavigatorHelper mNavigatorHelper;
+    private CharSequence[] mTabNames;
     
     
     public enum TabOrientation {
@@ -162,6 +164,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             gapLineColor = a.getColor(R.styleable.Indicator_i_gapLineColor, 0xff000000);
             showUnderline = a.getBoolean(R.styleable.Indicator_i_showUnderline, true);
             underlineHeight = a.getDimensionPixelSize(R.styleable.Indicator_i_underlineHeight, 10);
+            underlineFixedWidth = a.getDimensionPixelSize(R.styleable.Indicator_i_underlineFixedWidth, -1);
             underlinePadding = a.getDimensionPixelSize(R.styleable.Indicator_i_underlinePadding, 20);
             showRoundBg = a.getBoolean(R.styleable.Indicator_i_showRoundBg, false);
             tabPadding = a.getDimensionPixelSize(R.styleable.Indicator_i_tabPadding, 24);
@@ -174,6 +177,8 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             fixedTabEllipseEnd = a.getBoolean(R.styleable.Indicator_i_fixed_tab_ellipse_end, true);
             fixedTabMaxLines = a.getInteger(R.styleable.Indicator_i_fixed_tab_text_max_lines, 1);
             int fixedGravityInt = a.getInt(R.styleable.Indicator_i_fixed_tab_gravity, 0);
+            
+            mTabNames = a.getTextArray(R.styleable.Indicator_i_tabNames);
             
             if (isNeedScaleInPx && !isInEditMode()) {
                 selectPointSize = SimpleUtil.getScaledValue(selectPointSize);
@@ -189,6 +194,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 gapLineWidth = SimpleUtil.getScaledValue(gapLineWidth);
                 gapLinePadding = SimpleUtil.getScaledValue(gapLinePadding);
                 fixedTabWidth = SimpleUtil.getScaledValue(fixedTabWidth);
+                underlineFixedWidth = SimpleUtil.getScaledValue(underlineFixedWidth);
             }
             switch (fixedGravityInt) {
                 case 0:
@@ -236,6 +242,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
         //initial child layout params
         initParams();
         
+        initIndicatorWithText();
     }
     
     private void initPaints() {
@@ -316,49 +323,62 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     }
     
     private void drawUnderline(Canvas canvas) {
-        if (mViewPager != null) {
-            View currentTab = getItem(currentPosition);
-            int paddingStart = getPaddingStart();
-            if (currentTab != null) {
-                float lineLeft = currentTab.getLeft() + underlinePadding + paddingStart;
-                float lineRight = currentTab.getRight() - underlinePadding + paddingStart;
+        View currentTab = getItem(currentPosition);
+        int paddingStart = getPaddingStart();
+        if (currentTab != null) {
+            float tabLeft = currentTab.getLeft() + paddingStart;
+            float tabRight = currentTab.getRight() + paddingStart;
+            
+            float lineLeft = (underlineFixedWidth < 0 ? (tabLeft + underlinePadding)
+                : ((tabRight + tabLeft) / 2) - underlineFixedWidth / 2f);
+            float lineRight = (underlineFixedWidth < 0 ? (tabRight - underlinePadding)
+                : ((tabRight + tabLeft) / 2) + underlineFixedWidth / 2f);
+            
+            // if there is an offset, start interpolating left and right coordinates between current and next tab
+            if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
+                View nextTab = getItem(currentPosition + 1);
                 
-                // if there is an offset, start interpolating left and right coordinates between current and next tab
-                if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
-                    View nextTab = getItem(currentPosition + 1);
-                    final float nextTabLeft = nextTab.getLeft() + underlinePadding + paddingStart;
-                    final float nextTabRight = nextTab.getRight() - underlinePadding + paddingStart;
-                    
-                    lineLeft = (currentPositionOffset * nextTabLeft + (1f - currentPositionOffset) * lineLeft);
-                    lineRight = (currentPositionOffset * nextTabRight + (1f - currentPositionOffset) * lineRight);
+                float nextTabLeft = nextTab.getLeft() + paddingStart;
+                float nextTabRight = nextTab.getRight() + paddingStart;
+                
+                if (underlineFixedWidth < 0) {
+                    final float nextLineLeft = nextTabLeft + underlinePadding;
+                    final float nextLineRight = nextTabRight - underlinePadding;
+                    lineLeft = (currentPositionOffset * nextLineLeft + (1f - currentPositionOffset) * lineLeft);
+                    lineRight = (currentPositionOffset * nextLineRight + (1f - currentPositionOffset) * lineRight);
+                } else {
+                    //固定下划线宽度
+                    final float nextLineLeft = ((nextTabLeft + nextTabRight) / 2) - underlineFixedWidth / 2f;
+                    final float nextLineRight = ((nextTabLeft + nextTabRight) / 2) + underlineFixedWidth / 2f;
+                    lineLeft = (currentPositionOffset * nextLineLeft + (1f - currentPositionOffset) * lineLeft);
+                    lineRight = (currentPositionOffset * nextLineRight + (1f - currentPositionOffset) * lineRight);
                 }
-                canvas.drawRect(lineLeft, getHeight() - underlineHeight, lineRight, getHeight(), underlinePaint);
             }
+            canvas.drawRect(lineLeft, getHeight() - underlineHeight, lineRight, getHeight(), underlinePaint);
         }
     }
     
     private void drawRoundBg(Canvas canvas) {
-        if (mViewPager != null) {
-            int paddingStart = getPaddingStart();
-            View currentTab = getItem(currentPosition);
-            if (currentTab != null) {
-                float lineLeft = currentTab.getLeft() + paddingStart;
-                float lineRight = currentTab.getRight() + paddingStart;
+        int paddingStart = getPaddingStart();
+        View currentTab = getItem(currentPosition);
+        if (currentTab != null) {
+            float lineLeft = currentTab.getLeft() + paddingStart;
+            float lineRight = currentTab.getRight() + paddingStart;
+            
+            // if there is an offset, start interpolating left and right coordinates between current and next tab
+            if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
+                View nextTab = getItem(currentPosition + 1);
                 
-                // if there is an offset, start interpolating left and right coordinates between current and next tab
-                if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
-                    View nextTab = getItem(currentPosition + 1);
-                    final float nextTabLeft = nextTab.getLeft() + paddingStart;
-                    final float nextTabRight = nextTab.getRight() + paddingStart;
-                    
-                    lineLeft = (currentPositionOffset * nextTabLeft + (1f - currentPositionOffset) * lineLeft);
-                    lineRight = (currentPositionOffset * nextTabRight + (1f - currentPositionOffset) * lineRight);
-                }
-                float textHeight = roundBgPaint.descent() - roundBgPaint.ascent();
-                float top = (getHeight() - textHeight) / 2.0f - tabPadding / 3.0f;
-                float radius = (textHeight) / 2.0f + tabPadding / 3.0f;
-                canvas.drawRoundRect(new RectF(lineLeft, top, lineRight, getHeight() - top), radius, radius, roundBgPaint);
+                final float nextTabLeft = nextTab.getLeft() + paddingStart;
+                final float nextTabRight = nextTab.getRight() + paddingStart;
+                
+                lineLeft = (currentPositionOffset * nextTabLeft + (1f - currentPositionOffset) * lineLeft);
+                lineRight = (currentPositionOffset * nextTabRight + (1f - currentPositionOffset) * lineRight);
             }
+            float textHeight = roundBgPaint.descent() - roundBgPaint.ascent();
+            float top = (getHeight() - textHeight) / 2.0f - tabPadding / 3.0f;
+            float radius = (textHeight) / 2.0f + tabPadding / 3.0f;
+            canvas.drawRoundRect(new RectF(lineLeft, top, lineRight, getHeight() - top), radius, radius, roundBgPaint);
         }
     }
     
@@ -415,6 +435,12 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
         return this;
     }
     
+    public Indicator setTextWithoutViewPager(int position, CharSequence text) {
+        TextView tv = (TextView) getItem(position);
+        tv.setText(text);
+        return this;
+    }
+    
     @Override
     public Indicator setViewPager(final ViewPager viewPager) {
         final PagerAdapter adapter = viewPager.getAdapter();
@@ -426,11 +452,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             @Override
             public void onChanged() {
                 super.onChanged();
-                initIndicator();
+                initIndicatorWithViewPager();
             }
         };
         adapter.registerDataSetObserver(mDataSetObserver);
-        initIndicator();
+        initIndicatorWithViewPager();
         addPageChangeListener();
         return this;
     }
@@ -439,6 +465,9 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     public Indicator select(int position) {
         currentPosition = position;
         switch (indicatorType) {
+            case RoundPoint:
+                invalidate();
+                break;
             case TabWithIcon:
                 selectIcon(currentPosition);
                 break;
@@ -500,8 +529,23 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
         this.tabTextIconOrientation = orientation;
         switch (orientation) {
             case VERTICAL:
-                if (mViewPager.getAdapter() != null) {
+                if (mViewPager != null && mViewPager.getAdapter() != null) {
                     for (int i = 0; i < mViewPager.getAdapter().getCount(); i++) {
+                        LinearLayout ll = (LinearLayout) getItem(i);
+                        ll.setOrientation(LinearLayout.VERTICAL);
+                        ImageView iv = (ImageView) ll.getChildAt(0);
+                        iv.setVisibility(VISIBLE);
+                        TextView tv = (TextView) ll.getChildAt(1);
+                        LinearLayout.LayoutParams ivP = (LinearLayout.LayoutParams) iv.getLayoutParams();
+                        LinearLayout.LayoutParams tvP = (LinearLayout.LayoutParams) tv.getLayoutParams();
+                        ivP.topMargin = 0;
+                        tvP.leftMargin = 0;
+                        tvP.topMargin = tabIconTextMargin;
+                        iv.setLayoutParams(ivP);
+                        tv.setLayoutParams(tvP);
+                    }
+                } else {
+                    for (int i = 0; i < mIndicatorContainer.getChildCount(); i++) {
                         LinearLayout ll = (LinearLayout) getItem(i);
                         ll.setOrientation(LinearLayout.VERTICAL);
                         ImageView iv = (ImageView) ll.getChildAt(0);
@@ -518,8 +562,23 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 }
                 break;
             case HORIZONTAL:
-                if (mViewPager.getAdapter() != null) {
+                if (mViewPager != null && mViewPager.getAdapter() != null) {
                     for (int i = 0; i < mViewPager.getAdapter().getCount(); i++) {
+                        LinearLayout ll = (LinearLayout) getItem(i);
+                        ll.setOrientation(LinearLayout.HORIZONTAL);
+                        ImageView iv = (ImageView) ll.getChildAt(0);
+                        TextView tv = (TextView) ll.getChildAt(1);
+                        LinearLayout.LayoutParams ivP = (LinearLayout.LayoutParams) iv.getLayoutParams();
+                        LinearLayout.LayoutParams tvP = (LinearLayout.LayoutParams) tv.getLayoutParams();
+                        ivP.topMargin = 0;
+                        tvP.topMargin = 0;
+                        tvP.bottomMargin = 0;
+                        tvP.leftMargin = tabIconTextMargin;
+                        iv.setLayoutParams(ivP);
+                        tv.setLayoutParams(tvP);
+                    }
+                } else {
+                    for (int i = 0; i < mIndicatorContainer.getChildCount(); i++) {
                         LinearLayout ll = (LinearLayout) getItem(i);
                         ll.setOrientation(LinearLayout.HORIZONTAL);
                         ImageView iv = (ImageView) ll.getChildAt(0);
@@ -591,7 +650,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
         };
     }
     
-    private void scrollToChild(int position, float offset) {
+    public void scrollToChild(int position, float offset, boolean smooth) {
         if (tabCount == 0) {
             return;
         }
@@ -609,7 +668,11 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             
             if (newScrollX != lastScrollX) {
                 lastScrollX = newScrollX;
-                scrollTo(newScrollX, 0);
+                if (smooth) {
+                    smoothScrollTo(newScrollX, 0);
+                } else {
+                    scrollTo(newScrollX, 0);
+                }
             }
         }
         
@@ -681,6 +744,28 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     
     private void selectText(final int position) {
         if (mViewPager == null) {
+            for (int i = 0; i < mIndicatorContainer.getChildCount(); i++) {
+                final TextView tv = (TextView) getItem(i);
+                if (i == position) {
+                    tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, tabTextSizeSelect);
+                    tv.setTextColor(tabTextColorSelect);
+                    if (tabBgSelectId != -1) {
+                        tv.setBackgroundResource(tabBgSelectId);
+                    }
+                } else {
+                    tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, tabTextSizeUnSelect);
+                    tv.setTextColor(tabTextColorUnSelect);
+                    if (tabBgNormalId != -1) {
+                        tv.setBackgroundResource(tabBgNormalId);
+                    }
+                }
+            }
+            post(new Runnable() {
+                @Override
+                public void run() {
+                    scrollToChild(position, 0, true);
+                }
+            });
             return;
         }
         if (mViewPager.getAdapter() != null) {
@@ -732,7 +817,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
         }
     }
     
-    private void initIndicator() {
+    private void initIndicatorWithViewPager() {
         if (mViewPager.getAdapter() == null) {
             if (mNavigatorHelper != null) {
                 mNavigatorHelper.setTotalCount(0);
@@ -759,6 +844,15 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 setUpIconsAndText();
                 selectIconAndText(this.mViewPager.getCurrentItem());
                 break;
+        }
+    }
+    
+    private void initIndicatorWithText() {
+        if (mTabNames != null && mTabNames.length > 0) {
+            indicatorType = IndicatorType.TabWithText;
+            tabCount = mTabNames.length;
+            setUpText();
+            selectText(0);
         }
     }
     
@@ -871,38 +965,45 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     
     private void setUpText() {
         mIndicatorContainer.removeAllViews();
-        if (mViewPager == null) {
-            return;
+        for (int i = 0; i < tabCount; i++) {
+            setUpTextAtPosition(i);
         }
-        if (mViewPager.getAdapter() != null) {
-            for (int i = 0; i < mViewPager.getAdapter().getCount(); i++) {
-                TextView tv = new TextView(getContext());
-                tv.setFocusable(true);
-                tv.setClickable(true);
-                tv.setGravity(fixedTabGravity == FixedTabGravity.CENTER ? Gravity.CENTER :
-                    fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
-                        Gravity.END | Gravity.CENTER_VERTICAL);
-                tv.setIncludeFontPadding(false);
-                tv.setMaxLines(fixedTabMaxLines);
-                tv.setEllipsize(fixedTabEllipseEnd ? TextUtils.TruncateAt.END : null);
-                tv.setText(mViewPager.getAdapter().getPageTitle(i));
-                final int finalI = i;
-                tv.setOnClickListener(new OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        boolean changed = finalI != currentPosition;
-                        setCurrentItem(finalI, true);
-                        if (mOnItemClickListener != null) {
-                            mOnItemClickListener.onItemClick(tv, null, finalI, changed);
-                        }
-                    }
-                });
-                tv.setPadding(tabPadding, 0, tabPadding, 0);
-                
-                mIndicatorContainer.addView(tv, i,
-                    fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
+    }
+    
+    private void setUpTextAtPosition(int position) {
+        CharSequence pageTitle = null;
+        if (mViewPager != null && mViewPager.getAdapter() != null) {
+            pageTitle = mViewPager.getAdapter().getPageTitle(position);
+        } else {
+            if (mTabNames != null) {
+                pageTitle = mTabNames[position];
             }
         }
+        TextView tv = new TextView(getContext());
+        tv.setFocusable(true);
+        tv.setClickable(true);
+        tv.setGravity(fixedTabGravity == FixedTabGravity.CENTER ? Gravity.CENTER :
+            fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
+                Gravity.END | Gravity.CENTER_VERTICAL);
+        tv.setIncludeFontPadding(false);
+        tv.setMaxLines(fixedTabMaxLines);
+        tv.setEllipsize(fixedTabEllipseEnd ? TextUtils.TruncateAt.END : null);
+        tv.setText(pageTitle);
+        final int finalI = position;
+        tv.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                boolean changed = finalI != currentPosition;
+                setCurrentItem(finalI, true);
+                if (mOnItemClickListener != null) {
+                    mOnItemClickListener.onItemClick(tv, null, finalI, changed);
+                }
+            }
+        });
+        tv.setPadding(tabPadding, 0, tabPadding, 0);
+        
+        mIndicatorContainer.addView(tv, position,
+            fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);
     }
     
     private void addPageChangeListener() {
@@ -922,7 +1023,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                         case TabWithText:
                         case TabWithIconAndText:
                             if (position >= 0 && position < mIndicatorContainer.getChildCount()) {
-                                scrollToChild(position, positionOffset);
+                                scrollToChild(position, positionOffset, false);
                             }
                             break;
                     }

@@ -158,6 +158,8 @@
             <!-- 居右对齐 -->
             <enum name="right" value="2" />
         </attr>
+        <!-- Tab的名字数组，注意：配置这个说明不和ViewPager结合使用，且只适配 tab_with_text 类型 -->
+        <attr name="i_tabNames" format="reference" />
         <!-- 选中时的文字大小 -->
         <attr name="i_selectTabTextSize" format="dimension|reference" />
         <!-- 选中时的文字颜色 -->
@@ -186,6 +188,8 @@
         <attr name="i_underlineColor" format="color|reference" />
         <!-- 下划线的高度 -->
         <attr name="i_underlineHeight" format="dimension|reference" />
+        <!-- 下划线固定宽度 -->
+        <attr name="i_underlineFixedWidth" format="dimension|reference" />
         <!-- 下划线左右的padding -->
         <attr name="i_underlinePadding" format="dimension|reference" />
         <!-- 是否使用圆形背景 -->
@@ -278,6 +282,8 @@
         <attr name="i2_underlineColor" format="color|reference" />
         <!-- 下划线的高度 -->
         <attr name="i2_underlineHeight" format="dimension|reference" />
+        <!-- 下划线固定宽度 -->
+        <attr name="i2_underlineFixedWidth" format="dimension|reference" />
         <!-- 下划线左右的padding -->
         <attr name="i2_underlinePadding" format="dimension|reference" />
         <!-- 是否使用圆形背景 -->
@@ -288,7 +294,8 @@
         <attr name="i2_tabPadding" format="dimension|reference" />
         <!-- 图标大小 -->
         <attr name="i2_tabIconSize" format="dimension|reference" />
-
+        <!-- Tab的名字数组，注意：配置这个说明不和ViewPager结合使用，且只适配 tab_with_text 类型 -->
+        <attr name="i2_tabNames" format="reference" />
         <!-- 当  indicator_type == TabWithIconAndText，图标和文字的显示方向 -->
         <attr name="i2_tabOrientation" format="enum">
             <enum name="vertical" value="0" />
