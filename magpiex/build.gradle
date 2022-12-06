@@ -81,7 +81,7 @@ dependencies {
     //ToastUtils
     api 'com.github.getActivity:ToastUtils:11.2'
     //ConstraintLayout
-    api 'androidx.constraintlayout:constraintlayout:2.1.0'
+    api 'androidx.constraintlayout:constraintlayout:2.1.4'
     //XXPermissions
     api 'com.github.getActivity:XXPermissions:16.2'
 }

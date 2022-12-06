@@ -37,6 +37,11 @@
         <item name="x_dialog_title_bg_color">@color/colorXBaseDialogBgColor</item>
         <item name="x_dialog_title_text_color">@color/colorXBaseDialogTitleTextColor</item>
         <item name="x_dialog_btn_bg_drawable">@drawable/item_bg_selector</item>
+        <item name="x_item_bg_color">@color/colorXItemXBg</item>
+        <item name="x_item_bg_color_21">@color/colorXItemXBg21</item>
+        <item name="x_dialog_btn_cancel_text_color">@color/colorXBaseDialogTextColor</item>
+        <item name="x_dialog_btn_ok_text_color">@color/colorXBaseDialogTextColor</item>
+        <item name="x_dialog_content_text_color">@color/colorXBaseDialogTextColor</item>
     </style>
 
 
@@ -48,5 +53,10 @@
         <item name="x_dialog_btn_bg_drawable">@drawable/item_bg_selector</item>
         <item name="x_dialog_ios_loading_drawable">@drawable/loading_ios</item>
         <item name="x_dialog_ios_loading_text_color">@color/colorWhite</item>
+        <item name="x_item_bg_color">@color/colorXItemXBg</item>
+        <item name="x_item_bg_color_21">@color/colorXItemXBg21</item>
+        <item name="x_dialog_btn_cancel_text_color">@color/colorXBaseDialogTextColor</item>
+        <item name="x_dialog_btn_ok_text_color">@color/colorXBaseDialogTextColor</item>
+        <item name="x_dialog_content_text_color">@color/colorXBaseDialogTextColor</item>
     </style>
 </resources>
