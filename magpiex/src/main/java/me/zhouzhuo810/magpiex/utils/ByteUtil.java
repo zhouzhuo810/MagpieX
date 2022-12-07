@@ -170,10 +170,10 @@ public class ByteUtil {
             return null;
         }
         int count = 0;
-        for (byte aByte : bytes) {
+        for (int i = bytes.length - 1; i >= 0; i--) {
+            byte aByte = bytes[i];
             if (aByte != 0x0) {
-                count++;
-            } else {
+                count = i + 1;
                 break;
             }
         }
