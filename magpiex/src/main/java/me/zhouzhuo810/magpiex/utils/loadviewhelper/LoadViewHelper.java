@@ -138,10 +138,10 @@ public class LoadViewHelper extends AbsLoadViewHelper {
             ConstraintLayout.LayoutParams cp = (ConstraintLayout.LayoutParams) params;
             int orientation = cp.orientation;
             if (view instanceof Guideline) {
-                if (cp.guideBegin != -1) {
+                if (cp.guideBegin != ConstraintLayout.LayoutParams.UNSET) {
                     cp.guideBegin = setValue(cp.guideBegin, orientation == ConstraintLayout.LayoutParams.HORIZONTAL, false);
                 }
-                if (cp.guideEnd != -1) {
+                if (cp.guideEnd != ConstraintLayout.LayoutParams.UNSET) {
                     cp.guideEnd = setValue(cp.guideEnd, orientation == ConstraintLayout.LayoutParams.HORIZONTAL, false);
                 }
             }
@@ -149,12 +149,24 @@ public class LoadViewHelper extends AbsLoadViewHelper {
             cp.matchConstraintMinHeight = setValue(cp.matchConstraintMinHeight, false, false);
             cp.matchConstraintMaxWidth = setValue(cp.matchConstraintMaxWidth, true, false);
             cp.matchConstraintMaxHeight = setValue(cp.matchConstraintMaxHeight, false, false);
-            cp.goneLeftMargin = setValue(cp.goneLeftMargin, true, false);
-            cp.goneRightMargin = setValue(cp.goneRightMargin, true, false);
-            cp.goneStartMargin = setValue(cp.goneStartMargin, true, false);
-            cp.goneEndMargin = setValue(cp.goneEndMargin, true, false);
-            cp.goneTopMargin = setValue(cp.goneTopMargin, false, false);
-            cp.goneBottomMargin = setValue(cp.goneBottomMargin, false, false);
+            if (cp.goneLeftMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneLeftMargin = setValue(cp.goneLeftMargin, true, false);
+            }
+            if (cp.goneRightMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneRightMargin = setValue(cp.goneRightMargin, true, false);
+            }
+            if (cp.goneStartMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneStartMargin = setValue(cp.goneStartMargin, true, false);
+            }
+            if (cp.goneEndMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneEndMargin = setValue(cp.goneEndMargin, true, false);
+            }
+            if (cp.goneTopMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneTopMargin = setValue(cp.goneTopMargin, false, false);
+            }
+            if (cp.goneBottomMargin != ConstraintLayout.LayoutParams.GONE_UNSET) {
+                cp.goneBottomMargin = setValue(cp.goneBottomMargin, false, false);
+            }
             cp.circleRadius = setValue(cp.circleRadius, isLandscape(), false);
             view.setLayoutParams(cp);
         }

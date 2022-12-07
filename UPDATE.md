@@ -1,4 +1,8 @@
-> 2.3.2
+> 2.3.4
+
+- 兼容最新版 ConstraintLayout；
+
+> 2.3.3
 
 - Indicator 和 Indicator2 支持固定宽度的下划线；
 - Indicator 和 Indicator2 支持脱离 ViewPager 使用；

@@ -8,8 +8,8 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 31
-        versionCode 62
-        versionName "7.1"
+        versionCode 63
+        versionName "7.2"
     }
 
     buildTypes {
@@ -41,7 +41,7 @@ afterEvaluate {
                 // You can then customize attributes of the publication as shown below.
                 groupId = 'com.gitee.zhouzhuo0810'
                 artifactId = 'MagpieX'
-                version = '2.3.3'
+                version = '2.3.4'
             }
         }
     }
