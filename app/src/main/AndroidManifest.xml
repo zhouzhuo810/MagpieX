@@ -4,10 +4,12 @@
     package="me.zhouzhuo810.magpiexdemo">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
 
     <application
@@ -15,13 +17,13 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
-        tools:remove="android:appComponentFactory"
         tools:ignore="GoogleAppIndexingWarning"
+        tools:remove="android:appComponentFactory"
         tools:targetApi="p">
 
         <!--设计图的宽, 单位是像素(必须配置)，注意：如果是电视，一体机，Pad的话，则是设计图的高，比如1920x1080的电视，应该配置1080-->
@@ -63,6 +65,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="unspecified">
             <intent-filter>
@@ -75,52 +78,63 @@
 
         <activity
             android:name=".DialogActivity"
+            android:exported="false"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
-            android:screenOrientation="sensor"
-            />
+            android:screenOrientation="sensor" />
         <activity
             android:name=".TitleActivity"
+            android:exported="false"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".DownloadActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".TabActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".PagerActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".Pager2Activity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".ToolsActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".SpinnerTestActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".MapActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".ScrollGridActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".ScrollListActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
         <activity
             android:name=".WidgetActivity"
             android:configChanges="screenSize|screenLayout|smallestScreenSize|fontScale|density|touchscreen"
+            android:exported="false"
             android:screenOrientation="unspecified" />
     </application>
 

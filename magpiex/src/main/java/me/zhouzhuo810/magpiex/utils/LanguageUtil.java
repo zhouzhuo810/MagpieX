@@ -13,6 +13,7 @@ import java.util.Map;
 import androidx.annotation.RequiresApi;
 import me.zhouzhuo810.magpiex.app.BaseApplication;
 import me.zhouzhuo810.magpiex.cons.Cons;
+import me.zhouzhuo810.magpiex.interf.MultiLanguageSupport;
 
 /**
  * 多语言工具类
@@ -22,14 +23,14 @@ import me.zhouzhuo810.magpiex.cons.Cons;
 public class LanguageUtil {
     
     
-    private static BaseApplication mApp;
+    private static MultiLanguageSupport mLanguageSupport;
     private static Map<Integer, Locale> mSupportLanguages;
     
     public static void init(BaseApplication app) {
         if (app.getSupportLanguages() == null && app.shouldSupportMultiLanguage()) {
             throw new UnsupportedOperationException("Please invoke method #getSupportLanguages() in your application.");
         }
-        mApp = app;
+        mLanguageSupport = app;
     }
     
     /**
@@ -38,7 +39,7 @@ public class LanguageUtil {
      * @param language 语言
      */
     public static void setGlobalLanguage(Integer language) {
-        if (mApp == null) {
+        if (mLanguageSupport == null) {
             return;
         }
         SpUtil.putInt(Cons.SP_KEY_OF_CHOOSED_LANGUAGE, language);
@@ -125,17 +126,17 @@ public class LanguageUtil {
      * @return true:支持 false:不支持
      */
     public static boolean isSupportLanguage(Integer language) {
-        if (mApp == null) {
+        if (mLanguageSupport == null) {
             if (mSupportLanguages == null) {
                 return false;
             } else {
                 return mSupportLanguages.containsKey(language);
             }
         }
-        if (mApp.getSupportLanguages() == null) {
+        if (mLanguageSupport.getSupportLanguages() == null) {
             return false;
         }
-        return mApp.getSupportLanguages().containsKey(language);
+        return mLanguageSupport.getSupportLanguages().containsKey(language);
     }
     
     /**
@@ -150,7 +151,7 @@ public class LanguageUtil {
             if (mSupportLanguages != null) {
                 return mSupportLanguages.get(language);
             }
-            return mApp.getSupportLanguages().get(language);
+            return mLanguageSupport.getSupportLanguages().get(language);
         }
         return getSystemPreferredLanguage();
     }

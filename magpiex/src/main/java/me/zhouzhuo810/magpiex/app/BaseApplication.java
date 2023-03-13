@@ -15,6 +15,7 @@ import java.util.Map;
 
 import androidx.annotation.NonNull;
 import me.zhouzhuo810.magpiex.cons.Cons;
+import me.zhouzhuo810.magpiex.interf.MultiLanguageSupport;
 import me.zhouzhuo810.magpiex.utils.BaseUtil;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 import me.zhouzhuo810.magpiex.utils.ScreenAdapterUtil;
@@ -26,7 +27,7 @@ import me.zhouzhuo810.magpiex.utils.SpUtil;
  *
  * @author zhouzhuo810
  */
-public abstract class BaseApplication extends Application {
+public abstract class BaseApplication extends Application implements MultiLanguageSupport {
     
     @Override
     public void onCreate() {
@@ -129,28 +130,6 @@ public abstract class BaseApplication extends Application {
         SimpleUtil.resetScale(this);
     }
     
-    /**
-     * 是否支持多语言
-     *
-     * @return true/false, 默认返回false
-     * <p>
-     * 如果返回false，表示您的app不需要支持多语言；
-     * <p>
-     * 如果返回true，表示您的app需要支持多语言
-     * <p>
-     * 可以使用{@link Application#onCreate()}中调用
-     * {@link LanguageUtil#setGlobalLanguage(Integer)}
-     * 方法设置默认语言
-     * <p>
-     */
-    public abstract boolean shouldSupportMultiLanguage();
-    
-    /**
-     * 获取Code对应的语言
-     *
-     * @return 自定义Code
-     */
-    public abstract Map<Integer, Locale> getSupportLanguages();
     
     /**
      * 是否关闭屏幕适配
