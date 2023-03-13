@@ -1,5 +1,5 @@
 > 2.3.5
-- 完成；
+- LanguageUtil 传 BaseApplication 改成传 MultiLanguageSupport；；
 
 > 2.3.4
 
