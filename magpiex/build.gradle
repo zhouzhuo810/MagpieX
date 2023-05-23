@@ -83,5 +83,5 @@ dependencies {
     //ConstraintLayout
     api 'androidx.constraintlayout:constraintlayout:2.1.4'
     //XXPermissions
-    api 'com.github.getActivity:XXPermissions:16.2'
+    api 'com.github.getActivity:XXPermissions:18.2'
 }
