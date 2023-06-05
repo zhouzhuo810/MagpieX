@@ -8,8 +8,8 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 31
-        versionCode 64
-        versionName "7.3"
+        versionCode 65
+        versionName "7.4"
     }
 
     buildTypes {
@@ -51,7 +51,7 @@ afterEvaluate {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     //appcompat
-    api 'androidx.appcompat:appcompat:1.4.1'
+    api 'androidx.appcompat:appcompat:1.5.1'
     //RecyclerView
     api 'androidx.recyclerview:recyclerview:1.2.1'
     //Material Design
