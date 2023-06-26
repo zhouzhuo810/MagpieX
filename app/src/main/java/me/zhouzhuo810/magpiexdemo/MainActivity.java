@@ -1,6 +1,7 @@
 package me.zhouzhuo810.magpiexdemo;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,10 +10,16 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.hjq.permissions.OnPermissionCallback;
+import com.hjq.permissions.Permission;
+import com.hjq.permissions.XXPermissions;
+
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import io.reactivex.rxjava3.core.Observer;
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -22,6 +29,7 @@ import me.zhouzhuo810.magpiex.ui.widget.MarkView;
 import me.zhouzhuo810.magpiex.ui.widget.TitleBar;
 import me.zhouzhuo810.magpiex.utils.CollectionUtil;
 import me.zhouzhuo810.magpiex.utils.DisplayUtil;
+import me.zhouzhuo810.magpiex.utils.FileChooser;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 import me.zhouzhuo810.magpiex.utils.RxHelper;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
@@ -34,11 +42,14 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     
     private static final String TAG = MainActivity.class.getSimpleName();
     
+    private FileChooser mChooser;
+    
     private EditText etCity;
     private Button btnGo;
     private TextView tvResult;
     private Button btnLanguage;
     private Button btnDialog;
+    private Button btnChooseFile;
     private View btnTitle;
     private Button btnDownload;
     private Button btnPager;
@@ -68,6 +79,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         mTitleBar = findViewById(R.id.title_bar);
         btnLanguage = findViewById(R.id.btn_language);
         btnDialog = findViewById(R.id.btn_dialog);
+        btnChooseFile = findViewById(R.id.btn_choose_file);
         btnTitle = findViewById(R.id.btn_title);
         btnDownload = findViewById(R.id.btn_download);
         btnPager = findViewById(R.id.btn_pager);
@@ -123,6 +135,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         btnLanguage.setOnClickListener(this);
         
         btnDialog.setOnClickListener(this);
+        btnChooseFile.setOnClickListener(this);
         
         btnTitle.setOnClickListener(this);
         
@@ -216,6 +229,21 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             case R.id.btn_dialog:
                 startAct(DialogActivity.class);
                 break;
+            case R.id.btn_choose_file:
+                XXPermissions.with(MainActivity.this)
+                    .permission(Permission.MANAGE_EXTERNAL_STORAGE)
+                    .request(new OnPermissionCallback() {
+                        @Override
+                        public void onGranted(@NonNull List<String> permissions, boolean allGranted) {
+                            if (allGranted) {
+                                if (mChooser == null) {
+                                    mChooser = new FileChooser(MainActivity.this);
+                                }
+                                mChooser.showFileChooser("*/*", "选择字体文件", false);
+                            }
+                        }
+                    });
+                break;
             case R.id.btn_title:
                 startAct(TitleActivity.class);
                 break;
@@ -264,5 +292,20 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     @Override
     public void onBackPressed() {
         ToastUtil.showToast(SimpleUtil.getString(R.string.back_text));
+    }
+    
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (mChooser != null) {
+            boolean result = mChooser.onActivityResult(requestCode, resultCode, data);
+            if (result) {
+                File[] chosenFiles = mChooser.getChosenFiles();
+                if (chosenFiles != null && chosenFiles.length > 0) {
+                    File file = chosenFiles[0];
+                    Log.e("xxx", file.getAbsolutePath());
+                }
+            }
+        }
     }
 }

@@ -13,6 +13,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
+import android.text.TextUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -181,7 +182,27 @@ public class FileChooser {
         if (uri == null) {
             return null;
         }
-        
+        try {
+            Cursor cursor = context.getApplicationContext().getContentResolver().query(
+                uri, new String[]{
+                    MediaStore.MediaColumns.DATA,
+                }, null, null, null
+            );
+            String filePath = null;
+            if (cursor != null) {
+                if (cursor.moveToFirst()) {
+                    int pathIndex = cursor.getColumnIndex(MediaStore.MediaColumns.DATA);
+                    if (pathIndex != -1) {
+                        filePath = cursor.getString(pathIndex);
+                    }
+                }
+                cursor.close();
+            }
+            if (filePath != null) {
+                return new File(filePath);
+            }
+        } catch (Exception ignored) {
+        }
         // 判斷是否為Android 4.4之後的版本
         final boolean after44 = Build.VERSION.SDK_INT >= 19;
         if (after44 && DocumentsContract.isDocumentUri(context, uri)) {
@@ -206,6 +227,19 @@ public class FileChooser {
                 if (docId.startsWith("raw:")) {
                     final String path = docId.replaceFirst("raw:", "");
                     return createFileObjFromPath(path, mustCanRead);
+                }
+                if (docId.startsWith("msf:") && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    String[] split = docId.split(":");
+                    if (split.length == 2) {
+                        // content://media/external/downloads
+                        Uri contentUri = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                        String selection = MediaStore.Images.Media._ID + "=?";
+                        String[] selectionArgs = new String[]{split[1]};
+                        String path = getDataColumn(context, contentUri, selection, selectionArgs);
+                        if (path != null) {
+                            return new File(path);
+                        }
+                    }
                 }
                 final Uri downloadUri = ContentUris.withAppendedId(Uri.parse("content://downloads/public_downloads"), Long.parseLong(docId));
                 String path = queryAbsolutePath(context, downloadUri);
@@ -241,6 +275,26 @@ public class FileChooser {
                 path = uri.getPath();
             }
             return createFileObjFromPath(path, mustCanRead);
+        }
+        return null;
+    }
+    
+    private static String getDataColumn(Context context, Uri uri, String selection, String[] selectionArgs) {
+        Cursor cursor = null;
+        String column = MediaStore.Images.Media.DATA;
+        String[] projection = {column};
+        try {
+            cursor = context.getContentResolver().query(uri, projection, selection, selectionArgs, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                int index = cursor.getColumnIndexOrThrow(column);
+                return cursor.getString(index);
+            }
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
         }
         return null;
     }

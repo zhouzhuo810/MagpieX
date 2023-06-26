@@ -57,6 +57,16 @@
                 android:textSize="40px" />
 
             <Button
+                android:id="@+id/btn_choose_file"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10px"
+                android:text="选择文件"
+                android:textAllCaps="false"
+                android:textColor="@color/colorPrimary"
+                android:textSize="40px" />
+
+            <Button
                 android:id="@+id/btn_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
