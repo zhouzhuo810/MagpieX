@@ -6,8 +6,13 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
 import java.util.Iterator;
 import java.util.List;
 
@@ -139,4 +144,21 @@ public class ApkUtil {
         return signBytes == null ? null : EncryptUtil.encryptMD5ToString(signBytes);
     }
     
+    /**
+     * 获取公钥，注意需要权限
+     * {@code <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />}
+     */
+    public static String getPublicKey(Context context) {
+        byte[] signature = getSignBytes(context);
+        try {
+            CertificateFactory certFactory = CertificateFactory
+                .getInstance("X.509");
+            X509Certificate cert = (X509Certificate) certFactory
+                .generateCertificate(new ByteArrayInputStream(signature));
+            return cert.getPublicKey().toString();
+        } catch (CertificateException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }
