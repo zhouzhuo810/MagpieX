@@ -2,11 +2,17 @@ package me.zhouzhuo810.magpiex.utils;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 
 import java.io.File;
+import java.util.Iterator;
+import java.util.List;
 
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RequiresPermission;
 import androidx.core.content.FileProvider;
 
 /**
@@ -104,6 +110,33 @@ public class ApkUtil {
         }
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
+    }
+    
+    /**
+     * 获取当前APP签名，注意需要权限
+     * {@code <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />}
+     */
+    public static byte[] getSignBytes(Context context) {
+        PackageManager pm = context.getPackageManager();
+        List<PackageInfo> apps = pm
+            .getInstalledPackages(PackageManager.GET_SIGNATURES);
+        for (PackageInfo info : apps) {
+            String packageName = info.packageName;
+            //按包名 取签名
+            if (packageName.equals(context.getPackageName())) {
+                return info.signatures[0].toByteArray();
+            }
+        }
+        return null;
+    }
+    
+    /**
+     * 获取当前APP签名的MD5，注意需要权限
+     * {@code <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />}
+     */
+    public static String getSignMd5(Context context) {
+        byte[] signBytes = getSignBytes(context);
+        return signBytes == null ? null : EncryptUtil.encryptMD5ToString(signBytes);
     }
     
 }

@@ -287,21 +287,24 @@ public class UriUtil {
                 return null;
             }
             if (cursor.moveToFirst()) {
-                String displayName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
-                try {
-                    InputStream is = contentResolver.openInputStream(uri);
-                    File cache = new File(context.getExternalCacheDir().getAbsolutePath(), Math.round((Math.random() + 1) * 1000) + displayName);
-                    FileOutputStream fos = new FileOutputStream(cache);
-                    if (is != null) {
-                        FileUtils.copy(is, fos);
+                int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (index >= 0) {
+                    String displayName = cursor.getString(index);
+                    try {
+                        InputStream is = contentResolver.openInputStream(uri);
+                        File cache = new File(context.getExternalCacheDir().getAbsolutePath(), Math.round((Math.random() + 1) * 1000) + displayName);
+                        FileOutputStream fos = new FileOutputStream(cache);
+                        if (is != null) {
+                            FileUtils.copy(is, fos);
+                        }
+                        file = cache;
+                        fos.close();
+                        if (is != null) {
+                            is.close();
+                        }
+                    } catch (IOException e) {
+                        e.printStackTrace();
                     }
-                    file = cache;
-                    fos.close();
-                    if (is != null) {
-                        is.close();
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
                 }
             }
             cursor.close();
