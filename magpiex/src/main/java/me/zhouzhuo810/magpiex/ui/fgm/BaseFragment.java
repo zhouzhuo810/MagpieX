@@ -105,13 +105,13 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
      * 记录当前Fragment {@link #onHiddenChanged(boolean)}为false之前，
      * 此时ChildFragment显示的界面，用于下次恢复显示时使用
      */
-    private ArrayList<String> mPreShowChildFragmentByHidden = new ArrayList<>();
+    protected ArrayList<String> mPreShowChildFragmentByHidden = new ArrayList<>();
     
     /**
      * 记录当前Fragment {@link #setUserVisibleHint(boolean)}为false之前，
      * 此时ChildFragment显示的界面，用于下次恢复显示时使用
      */
-    private ArrayList<String> mPreShowChildFragmentByUserVisibleHint = new ArrayList<>();
+    protected ArrayList<String> mPreShowChildFragmentByUserVisibleHint = new ArrayList<>();
     
     /**
      * 系统返回按钮点击回调
@@ -1003,24 +1003,23 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
         return false;
     }
     
-    private List<Fragment> getChildFragment() {
+    protected List<Fragment> getChildFragment() {
         FragmentManager manager = getChildFragmentManager();
-        int backStackEntryCount = manager.getBackStackEntryCount();
-        Fragment backStackTopFragment = null;
-        if (backStackEntryCount > 0) {
-            FragmentManager.BackStackEntry backStackEntryAt
-                = manager.getBackStackEntryAt(backStackEntryCount - 1);
-            backStackTopFragment = manager.findFragmentByTag(backStackEntryAt.getName());
-        }
-        
-        // manager.getFragments()返回数据可能包含回退栈中栈顶数据,但是这只在栈顶数据是刚刚新加入的情况
+        // manager.getFragments()返回数据可能不包含回退栈中数据,但是这只在栈顶数据是刚刚新加入的情况
         // 如果是从回退栈中弹出，立即使用manager.getFragments()获取是不包含栈顶数据的，但是刚弹出的界面
         // 可能对于用户是可见状态，因此如果不包含，需要加上栈顶Fragment
         List<Fragment> fragments = manager.getFragments();
-        if (backStackTopFragment != null && !fragments.contains(backStackTopFragment)) {
-            fragments.add(backStackTopFragment);
+        int backStackEntryCount = manager.getBackStackEntryCount();
+        if (backStackEntryCount > 0) {
+            for (int i = 0; i < backStackEntryCount; i++) {
+                FragmentManager.BackStackEntry backStackEntryAt
+                    = manager.getBackStackEntryAt(i);
+                Fragment backStackFragment = manager.findFragmentByTag(backStackEntryAt.getName());
+                if (backStackFragment != null && !fragments.contains(backStackFragment)) {
+                    fragments.add(backStackFragment);
+                }
+            }
         }
-        
         return fragments;
     }
     

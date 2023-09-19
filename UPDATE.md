@@ -1,3 +1,6 @@
+> 2.3.8
+- 优化BaseFragment；
+
 > 2.3.5
 - LanguageUtil 传 BaseApplication 改成传 MultiLanguageSupport；；
 
