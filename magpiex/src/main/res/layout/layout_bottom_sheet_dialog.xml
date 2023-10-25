@@ -31,6 +31,6 @@
         android:focusable="true"
         android:gravity="center"
         android:text="@string/magpie_cancel_text"
-        android:textColor="?attr/x_dialog_btn_cancel_text_color"
+        android:textColor="@color/colorXBaseDialogTextColor"
         android:textSize="@dimen/base_dialog_title_text_size" />
 </LinearLayout>

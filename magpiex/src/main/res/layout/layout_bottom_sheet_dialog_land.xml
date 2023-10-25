@@ -30,7 +30,7 @@
         android:background="@drawable/x_bg_click_trans_to_gray_have_limit_rect"
         android:gravity="center"
         android:focusable="true"
-        android:textColor="?attr/x_dialog_btn_cancel_text_color"
+        android:textColor="@color/colorXBaseDialogTextColor"
         android:textSize="@dimen/base_dialog_title_text_size_land"
         android:text="@string/magpie_cancel_text" />
 

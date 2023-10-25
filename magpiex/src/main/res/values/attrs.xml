@@ -355,29 +355,4 @@
         <attr name="mhr_max_height_value" format="dimension" />
     </declare-styleable>
 
-    <!--  列表对话框列表文字颜色  -->
-    <attr name="x_item_text_color" format="color" />
-    <!--  列表对话框列表点击后的背景颜色 v21- -->
-    <attr name="x_item_bg_color" format="color" />
-    <!--  列表对话框列表点击后的背景颜色 v21+ -->
-    <attr name="x_item_bg_color_21" format="color" />
-    <!--  对话框标题背景颜色 -->
-    <attr name="x_dialog_title_bg_color" format="color" />
-    <!--  对话框内容背景颜色 -->
-    <attr name="x_dialog_content_bg_color" format="color" />
-    <!--  对话框标题文字颜色 -->
-    <attr name="x_dialog_title_text_color" format="color" />
-    <!--  对话框内容文字颜色 -->
-    <attr name="x_dialog_content_text_color" format="color" />
-    <!--  对话框取消按钮文字颜色 -->
-    <attr name="x_dialog_btn_cancel_text_color" format="color" />
-    <!--  对话框确定按钮文字颜色 -->
-    <attr name="x_dialog_btn_ok_text_color" format="color" />
-    <!--  对话框按钮背景资源 -->
-    <attr name="x_dialog_btn_bg_drawable" format="reference" />
-    <!-- loading 对话框 ios 样式的菊花图标 -->
-    <attr name="x_dialog_ios_loading_drawable" format="reference" />
-    <!-- loading 对话框 ios 样式的文字颜色 -->
-    <attr name="x_dialog_ios_loading_text_color" format="reference" />
-
 </resources>

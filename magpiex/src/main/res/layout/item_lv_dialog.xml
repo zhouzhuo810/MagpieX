@@ -24,7 +24,7 @@
         android:maxLines="1"
         android:paddingStart="50px"
         android:paddingEnd="50px"
-        android:textColor="?attr/x_item_text_color"
+        android:textColor="@color/colorXBaseDialogTextColor"
         android:textSize="@dimen/base_dialog_title_text_size" />
 
 </LinearLayout>

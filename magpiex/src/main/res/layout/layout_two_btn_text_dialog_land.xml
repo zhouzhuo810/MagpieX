@@ -12,13 +12,13 @@
         android:id="@+id/tv_title"
         android:layout_width="match_parent"
         android:layout_height="@dimen/base_dialog_title_height_land"
-        android:background="?attr/x_dialog_title_bg_color"
+        android:background="@color/colorXBaseDialogBgColor"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
         android:paddingStart="30px"
         android:paddingEnd="30px"
-        android:textColor="?attr/x_dialog_title_text_color"
+        android:textColor="@color/colorXBaseDialogTitleTextColor"
         android:textSize="@dimen/base_dialog_title_text_size_land"
         android:textStyle="bold"
         tools:text="标题" />
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="30px"
-            android:textColor="?attr/x_dialog_content_text_color"
+            android:textColor="@color/colorXBaseDialogTextColor"
             android:textSize="@dimen/base_dialog_title_text_size_land"
             tools:text="消息" />
 
@@ -65,9 +65,9 @@
             android:layout_height="@dimen/base_dialog_item_height_land"
             android:layout_weight="1"
             android:focusable="true"
-            android:background="?attr/x_dialog_btn_bg_drawable"
+            android:background="@drawable/item_bg_selector"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_btn_cancel_text_color"
+            android:textColor="@color/colorXBaseDialogTextColor"
             android:textSize="@dimen/base_dialog_title_text_size_land"
             tools:text="取消" />
 
@@ -82,9 +82,9 @@
             android:layout_height="@dimen/base_dialog_item_height_land"
             android:layout_weight="1"
             android:focusable="true"
-            android:background="?attr/x_dialog_btn_bg_drawable"
+            android:background="@drawable/item_bg_selector"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_btn_ok_text_color"
+            android:textColor="@color/colorXBaseDialogTextColor"
             android:textSize="@dimen/base_dialog_title_text_size_land"
             tools:text="确定" />
     </LinearLayout>

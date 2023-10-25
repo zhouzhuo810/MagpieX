@@ -18,7 +18,7 @@
         android:visibility="gone"
         android:paddingStart="60px"
         android:paddingEnd="60px"
-        android:textColor="?attr/x_dialog_ios_loading_text_color"
+        android:textColor="@color/colorWhite"
         android:textSize="@dimen/base_dialog_title_text_size"
         android:textStyle="bold"
         tools:text="标题" />
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="40px"
             android:gravity="center"
-            android:textColor="?attr/x_dialog_ios_loading_text_color"
+            android:textColor="@color/colorWhite"
             android:textSize="@dimen/base_dialog_title_text_size"
             tools:text="消息内容" />
     </LinearLayout>
