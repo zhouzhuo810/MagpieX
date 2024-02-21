@@ -186,7 +186,7 @@ public class NoticeUtil {
         b.setContentIntent(pi);
         Notification notification = b.build();
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
-        final int id = (NOTICE_URL++) % 4 + 1;
+        final int id = (NOTICE_URL++) % 6 + 1;
         nm.notify(id, notification);
     }
     
@@ -223,7 +223,7 @@ public class NoticeUtil {
         b.setContentIntent(pi);
         Notification notification = b.build();
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
-        final int id = (NOTICE_URL++) % 4 + 1;
+        final int id = (NOTICE_URL++) % 6 + 1;
         nm.notify(id, notification);
     }
     
