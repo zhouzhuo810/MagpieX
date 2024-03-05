@@ -23,11 +23,12 @@ public class DisplayUtil {
         if (wm == null) {
             return BaseUtil.getApp().getResources().getDisplayMetrics().widthPixels;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return wm.getCurrentWindowMetrics().getBounds().width();
-        }
         Point point = new Point();
-        wm.getDefaultDisplay().getRealSize(point);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            wm.getDefaultDisplay().getRealSize(point);
+        } else {
+            wm.getDefaultDisplay().getSize(point);
+        }
         return point.x;
     }
     
@@ -41,11 +42,12 @@ public class DisplayUtil {
         if (wm == null) {
             return BaseUtil.getApp().getResources().getDisplayMetrics().heightPixels;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return wm.getCurrentWindowMetrics().getBounds().height();
-        }
         Point point = new Point();
-        wm.getDefaultDisplay().getRealSize(point);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            wm.getDefaultDisplay().getRealSize(point);
+        } else {
+            wm.getDefaultDisplay().getSize(point);
+        }
         return point.y;
     }
     
