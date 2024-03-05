@@ -24,11 +24,7 @@ public class DisplayUtil {
             return BaseUtil.getApp().getResources().getDisplayMetrics().widthPixels;
         }
         Point point = new Point();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-            wm.getDefaultDisplay().getRealSize(point);
-        } else {
-            wm.getDefaultDisplay().getSize(point);
-        }
+        wm.getDefaultDisplay().getRealSize(point);
         return point.x;
     }
     
@@ -43,11 +39,7 @@ public class DisplayUtil {
             return BaseUtil.getApp().getResources().getDisplayMetrics().heightPixels;
         }
         Point point = new Point();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-            wm.getDefaultDisplay().getRealSize(point);
-        } else {
-            wm.getDefaultDisplay().getSize(point);
-        }
+        wm.getDefaultDisplay().getRealSize(point);
         return point.y;
     }
     
