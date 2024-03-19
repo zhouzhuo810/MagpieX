@@ -105,10 +105,14 @@ public class LanguageUtil {
     
     @TargetApi(Build.VERSION_CODES.N)
     private static Context createConfigurationResources(Context context, Integer language) {
+        return context.createConfigurationContext(createConfiguration(context, language));
+    }
+    
+    public static Configuration createConfiguration(Context context, Integer language) {
         Resources resources = context.getResources();
         final Configuration configuration = resources.getConfiguration();
         Locale locale;
-        if (language < 0) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && language < 0) {
             //如果没有指定语言使用系统首选语言
             locale = getSystemPreferredLanguage();
         } else {
@@ -116,7 +120,7 @@ public class LanguageUtil {
             locale = getSupportLanguage(language);
         }
         configuration.setLocale(locale);
-        return context.createConfigurationContext(configuration);
+        return configuration;
     }
     
     /**
