@@ -6,6 +6,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.LocaleList;
+import android.util.DisplayMetrics;
 
 import java.util.Locale;
 import java.util.Map;
@@ -67,15 +68,9 @@ public class LanguageUtil {
         if (locale == null) {
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            LocaleList localeList = new LocaleList(locale);
-            LocaleList.setDefault(localeList);
-            config.setLocales(localeList);
-            Locale.setDefault(locale);
-        } else {
-            config.setLocale(locale);
-        }
-        BaseUtil.init(BaseUtil.getApp().createConfigurationContext(config));
+        config.setLocale(locale);
+        DisplayMetrics dm = resources.getDisplayMetrics();
+        resources.updateConfiguration(config, dm);
     }
     
     public static Context attachBaseContext(Context context, Integer language, Map<Integer, Locale> supportLanguages) {

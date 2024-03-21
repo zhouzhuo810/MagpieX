@@ -128,7 +128,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
             
             @Override
             public void onRightClick(ImageView ivRight, MarkView mv, TextView tvRight) {
-                ToastUtil.showToast("宽度：" + DisplayUtil.getScreenWidth() + ", 高度：" + DisplayUtil.getScreenHeight());
+                // ToastUtil.showToast("宽度：" + DisplayUtil.getScreenWidth() + ", 高度：" + DisplayUtil.getScreenHeight());
+                ToastUtil.showToast(SimpleUtil.getString(R.string.dialog_text));
             }
         });
         
@@ -292,6 +293,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     @Override
     public void onBackPressed() {
         ToastUtil.showToast(SimpleUtil.getString(R.string.back_text));
+        super.onBackPressed();
     }
     
     @Override
