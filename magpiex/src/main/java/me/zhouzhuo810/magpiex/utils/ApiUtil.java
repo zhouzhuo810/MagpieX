@@ -2,6 +2,7 @@ package me.zhouzhuo810.magpiex.utils;
 
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import androidx.annotation.NonNull;
@@ -29,6 +30,7 @@ public class ApiUtil {
         throw new UnsupportedOperationException("u can't instantiate me...");
     }
     
+    
     /**
      * 创建API
      *
@@ -41,6 +43,22 @@ public class ApiUtil {
      */
     public static <T> T createApi(Class<T> clazz, String baseUrl, int timeOut,
                                   TimeUnit timeUnit, boolean enableLog, boolean forceNoCache) {
+        return createApi(clazz, baseUrl, timeOut, timeUnit, null, enableLog, forceNoCache);
+    }
+    
+    /**
+     * 创建API
+     *
+     * @param clazz        interface接口
+     * @param baseUrl      服务器地址
+     * @param timeOut      超时时间
+     * @param interceptors 自定义拦截器
+     * @param timeUnit     超时时间单位
+     * @param enableLog    是否打印日志
+     * @return T 返回接口
+     */
+    public static <T> T createApi(Class<T> clazz, String baseUrl, int timeOut,
+                                  TimeUnit timeUnit, List<Interceptor> interceptors, boolean enableLog, boolean forceNoCache) {
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
             .connectTimeout(timeOut, timeUnit)
             .writeTimeout(timeOut, timeUnit)
@@ -67,6 +85,11 @@ public class ApiUtil {
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
             builder.addInterceptor(logging);
+        }
+        if (interceptors != null) {
+            for (Interceptor interceptor : interceptors) {
+                builder.addInterceptor(interceptor);
+            }
         }
         //注册上传或下载监听器
         OkHttpClient client = ProgressManager.getInstance().with(builder).build();

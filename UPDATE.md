@@ -1,3 +1,6 @@
+> 2.4.5
+- ApiUtil 支持 interceptors 参数；
+
 > 2.4.4
 - 修复7.0系统多语言切换对Application无效问题；
 
