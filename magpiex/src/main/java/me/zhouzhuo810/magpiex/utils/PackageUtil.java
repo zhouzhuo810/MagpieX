@@ -8,6 +8,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
+import android.provider.Settings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,9 +97,8 @@ public class PackageUtil {
     /**
      * 打开某个应用，注意在AndroidManifest.xml中添加<queries>标签
      *
-     * @param context Context
+     * @param context     Context
      * @param packageName 应用包名
-     * @throws PackageManager.NameNotFoundException
      */
     public static void openApp(Context context, String packageName) throws PackageManager.NameNotFoundException {
         PackageManager pm = context.getPackageManager();
@@ -115,8 +115,19 @@ public class PackageUtil {
             intent.addCategory(Intent.CATEGORY_LAUNCHER);
             ComponentName cn = new ComponentName(name, className);
             intent.setComponent(cn);
-            intent.setFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED|Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.setFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED | Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         }
     }
+    
+    /**
+     * 获取Android ID
+     *
+     * @param context Context
+     */
+    public static String getAndroidId(Context context) {
+        return Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+    }
+    
+    
 }

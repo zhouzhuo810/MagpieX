@@ -10,6 +10,7 @@ import android.util.Log;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.security.MessageDigest;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
@@ -160,5 +161,30 @@ public class ApkUtil {
             e.printStackTrace();
         }
         return null;
+    }
+    
+    /**
+     * 获取签名SHA1
+     */
+    public String getSHA1(Context context) throws Exception {
+        String sha1 = "";
+        if (context == null) {
+            return "";
+        }
+        PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNATURES);
+        byte[] cert = info.signatures[0].toByteArray();
+        MessageDigest digest = MessageDigest.getInstance("SHA1");
+        byte[] publicKey = digest.digest(cert);
+        StringBuilder hexString = new StringBuilder();
+        for (byte b : publicKey) {
+            String appendString = Integer.toHexString
+                ((b & 0xFF) | 0x100).substring(1, 3).toUpperCase();
+            hexString.append(appendString);
+            hexString.append(":");
+        }
+        if (hexString.length() > 1) {
+            sha1 = hexString.substring(0, hexString.length() - 1);
+        }
+        return sha1;
     }
 }
