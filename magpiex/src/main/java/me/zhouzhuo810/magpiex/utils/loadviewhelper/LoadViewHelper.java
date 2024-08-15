@@ -34,13 +34,8 @@ public class LoadViewHelper extends AbsLoadViewHelper {
         int originalWidth = layoutParams.width;
         int originalHeight = layoutParams.height;
         if (originalWidth > 0 && originalHeight > 0) {
-            if (originalWidth == originalHeight) {
-                layoutParams.width = setValue(originalWidth, true, false);
-                layoutParams.height = setValue(originalHeight, false, false);
-            } else {
-                layoutParams.width = setValue(originalWidth, true, false);
-                layoutParams.height = setValue(originalHeight, false, false);
-            }
+            layoutParams.width = setValue(originalWidth, true, false);
+            layoutParams.height = setValue(originalHeight, false, false);
         } else if (originalWidth > 0) {
             layoutParams.width = setValue(originalWidth, true, false);
         } else if (originalHeight > 0) {

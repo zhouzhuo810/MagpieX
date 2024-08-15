@@ -7,8 +7,11 @@ import android.text.TextUtils;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.RequiresApi;
 
 /**
  * 系统工具类，判断当前手机系统
@@ -164,6 +167,50 @@ public class OSUtils {
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     public static boolean isAndroid12() {
         return Build.VERSION.SDK_INT >= 31;
+    }
+    
+    /**
+     * 判断是不是OPPO折叠屏设备
+     */
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static boolean isOPPOFoldableDevice() {
+        boolean isFold = false;
+        try {
+            Class<?> cls = Class.forName("com.oplus.content.OplusFeatureConfigManager");
+            Method instance = cls.getMethod("getInstance");
+            Object configManager = instance.invoke(null);
+            Method hasFeature = cls.getDeclaredMethod("hasFeature", String.class);
+            Object object = hasFeature.invoke(configManager, "oplus.hardware.type.fold");
+            if (object instanceof Boolean) {
+                isFold = (boolean) object;
+            }
+        } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        return isFold;
+    }
+    
+    /**
+     * 判断是不是小米折叠屏设备
+     */
+    public static boolean isXiaoMiFoldableDevice() {
+        return SystemProperties.getInt("persist.sys.muiltdisplay_type", 0) == 2;
+    }
+    
+    /**
+     * 判断是不是VIVO折叠屏设备
+     */
+    private static boolean isVIVOFoldableDevice(){
+        try {
+            Class<?>  c= Class.forName("android.util.FtDeviceInfo");
+            Method  m = c.getMethod("getDeviceType");
+            Object dType = m.invoke(c);
+            return "foldable".equals(dType);
+        } catch (Exception e) {
+            e.printStackTrace();
+            
+        }
+        return false;
     }
 }
 
