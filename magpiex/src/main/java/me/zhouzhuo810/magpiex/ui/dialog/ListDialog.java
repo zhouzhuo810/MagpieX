@@ -162,7 +162,7 @@ public class ListDialog<T> extends DialogFragment {
         SimpleUtil.scaleView(rootView);
         TextView tvTitle = rootView.findViewById(R.id.tv_title);
         View line = rootView.findViewById(R.id.line_item);
-        RecyclerView rv = rootView.findViewById(R.id.rv);
+        RecyclerView rv = rootView.findViewById(R.id.rv_list_dialog);
         rv.setLayoutManager(new LinearLayoutManager(getActivity()));
         rv.setHasFixedSize(true);
         adapter = new ListDialogAdapter<>(getActivity(), items, landscape);
