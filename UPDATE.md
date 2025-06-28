@@ -1,3 +1,6 @@
+> 2.4.6
+- Indicator 支持 tabPaddingVertical；
+
 > 2.4.5
 - ApiUtil 支持 interceptors 参数；
 
