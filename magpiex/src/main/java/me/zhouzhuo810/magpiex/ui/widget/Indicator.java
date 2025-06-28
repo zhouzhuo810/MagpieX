@@ -77,6 +77,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
     private TabOrientation tabTextIconOrientation = TabOrientation.VERTICAL;
     
     private int tabPadding = 24;
+    private int tabPaddingVertical = 0;
     private int tabIconSize = 80;
     
     //固定tab宽度相关参数
@@ -168,6 +169,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
             underlinePadding = a.getDimensionPixelSize(R.styleable.Indicator_i_underlinePadding, 20);
             showRoundBg = a.getBoolean(R.styleable.Indicator_i_showRoundBg, false);
             tabPadding = a.getDimensionPixelSize(R.styleable.Indicator_i_tabPadding, 24);
+            tabPaddingVertical = a.getDimensionPixelSize(R.styleable.Indicator_i_tabPaddingVertical, 0);
             tabIconSize = a.getDimensionPixelSize(R.styleable.Indicator_i_tabIconSize, 80);
             underlineColor = a.getColor(R.styleable.Indicator_i_underlineColor, 0xff438cff);
             tabRoundBgColor = a.getColor(R.styleable.Indicator_i_roundBgColor, 0xff438cff);
@@ -190,6 +192,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 underlineHeight = SimpleUtil.getScaledValue(underlineHeight);
                 underlinePadding = SimpleUtil.getScaledValue(underlinePadding);
                 tabPadding = SimpleUtil.getScaledValue(tabPadding);
+                tabPaddingVertical = SimpleUtil.getScaledValue(tabPaddingVertical);
                 tabIconSize = SimpleUtil.getScaledValue(tabIconSize);
                 gapLineWidth = SimpleUtil.getScaledValue(gapLineWidth);
                 gapLinePadding = SimpleUtil.getScaledValue(gapLinePadding);
@@ -902,7 +905,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 }
                 ll.addView(iv, 0, ivParams);
                 ll.addView(tv, 1, tvParams);
-                ll.setPadding(tabPadding, 0, tabPadding, 0);
+                ll.setPadding(tabPadding, tabPaddingVertical, tabPadding, tabPaddingVertical);
                 final int finalI = i;
                 ll.setOnClickListener(new OnClickListener() {
                     @Override
@@ -940,7 +943,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                     fixedTabGravity == FixedTabGravity.LEFT ? Gravity.START | Gravity.CENTER_VERTICAL :
                         Gravity.END | Gravity.CENTER_VERTICAL);
                 ll.addView(iv, 0, ivParams);
-                ll.setPadding(tabPadding, 0, tabPadding, 0);
+                ll.setPadding(tabPadding, tabPaddingVertical, tabPadding, tabPaddingVertical);
                 final int finalI = i;
                 ll.setOnClickListener(new OnClickListener() {
                     @Override
@@ -1000,7 +1003,7 @@ public class Indicator extends HorizontalScrollView implements IPagerIndicator, 
                 }
             }
         });
-        tv.setPadding(tabPadding, 0, tabPadding, 0);
+        tv.setPadding(tabPadding, tabPaddingVertical, tabPadding, tabPaddingVertical);
         
         mIndicatorContainer.addView(tv, position,
             fixedTabWidth > 0 ? fixedTabWidthParams : shouldExpand ? expandedTabLayoutParams : defaultTabLayoutParams);

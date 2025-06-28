@@ -196,8 +196,10 @@
         <attr name="i_showRoundBg" format="boolean" />
         <!-- 圆形背景颜色 -->
         <attr name="i_roundBgColor" format="color|reference" />
-        <!-- 内边距 -->
+        <!-- 水平内边距 -->
         <attr name="i_tabPadding" format="dimension|reference" />
+        <!-- 垂直内边距 -->
+        <attr name="i_tabPaddingVertical" format="dimension|reference" />
         <!-- 图标大小 -->
         <attr name="i_tabIconSize" format="dimension|reference" />
 
