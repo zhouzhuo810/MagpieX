@@ -24,6 +24,7 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.List;
 
 import androidx.annotation.IdRes;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -131,12 +132,51 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
             super.onResume();
         } catch (Exception ignored) {
         }
+        // 初始化记录当前方向
+        lastOrientation = getResources().getConfiguration().orientation;
+        
         String simpleName = getClass().getSimpleName();
         SpUtil.putString(Cons.SP_KEY_OF_CURRENT_ACTIVITY_OR_FRAGMENT_NAME, simpleName);
         
         if (BaseUtil.isLogEnable()) {
             Log.d("PrintActivityName", "(" + simpleName + ".java:1)" + "\na.a(" + simpleName + ".kt:1)");
         }
+    }
+    
+    
+    private int lastOrientation = Configuration.ORIENTATION_UNDEFINED;
+    
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        int newOrientation = newConfig.orientation;
+        
+        // 只在横竖屏切换时触发
+        if (lastOrientation != Configuration.ORIENTATION_UNDEFINED &&
+            lastOrientation != newOrientation) {
+            
+            if (newOrientation == Configuration.ORIENTATION_LANDSCAPE) {
+                onOrientationChanged(newOrientation);
+            } else if (newOrientation == Configuration.ORIENTATION_PORTRAIT) {
+                onOrientationChanged(newOrientation);
+            }
+        }
+        
+        // 保存最新方向
+        lastOrientation = newOrientation;
+    }
+    
+    /**
+     * 屏幕方向变化回调
+     * 记得添加这个
+     * {@code <activity
+     *     android:name=".YourActivity"
+     *     android:configChanges="orientation" />}
+     *
+     * @param orientation 新方向
+     */
+    public void onOrientationChanged(int orientation) {
+    
     }
     
     /**

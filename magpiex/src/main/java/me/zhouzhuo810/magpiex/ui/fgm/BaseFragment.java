@@ -294,6 +294,8 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
     @Override
     public void onResume() {
         super.onResume();
+        // 初始化记录当前方向
+        lastOrientation = getResources().getConfiguration().orientation;
         if (mCombineViewPager) {
             if (mVisibleToUser && mOnResumeCallVisible && isVisibleInner()) {
                 viewVisibleToUser(true);
@@ -1052,5 +1054,41 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
     public boolean isDarkMode() {
         return (getResources().getConfiguration().uiMode
             & Configuration.UI_MODE_NIGHT_YES) != 0;
+    }
+    
+    
+    private int lastOrientation = Configuration.ORIENTATION_UNDEFINED;
+    
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        int newOrientation = newConfig.orientation;
+        
+        // 只在横竖屏切换时触发
+        if (lastOrientation != Configuration.ORIENTATION_UNDEFINED &&
+            lastOrientation != newOrientation) {
+            
+            if (newOrientation == Configuration.ORIENTATION_LANDSCAPE) {
+                onOrientationChanged(newOrientation);
+            } else if (newOrientation == Configuration.ORIENTATION_PORTRAIT) {
+                onOrientationChanged(newOrientation);
+            }
+        }
+        
+        // 保存最新方向
+        lastOrientation = newOrientation;
+    }
+    
+    /**
+     * 屏幕方向变化回调
+     * 记得添加这个
+     * {@code <activity
+     *     android:name=".YourActivity"
+     *     android:configChanges="orientation" />}
+     *
+     * @param orientation 新方向
+     */
+    public void onOrientationChanged(int orientation) {
+    
     }
 }
