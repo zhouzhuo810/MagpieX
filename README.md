@@ -62,10 +62,15 @@ allprojects {
     //ToastUtils
     api 'com.github.getActivity:ToastUtils:10.0'
     //ConstraintLayout
-    api 'androidx.constraintlayout:constraintlayout:2.0.4'
+    api 'androidx.constraintlayout:constraintlayout:2.2.1'
     //XXPermissions
     api 'com.github.getActivity:XXPermissions:16.0'
 ```
+
+需要更新三方库从这里搜索：
+
+https://mvnrepository.com/artifact/androidx.constraintlayout/constraintlayout
+
 
 #### 屏幕适配配置
 

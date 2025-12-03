@@ -7,7 +7,7 @@ android {
 
     defaultConfig {
         minSdkVersion 17
-        targetSdkVersion 32
+        targetSdkVersion 33
         versionCode 67
         versionName "7.6"
     }
@@ -33,29 +33,27 @@ android {
 afterEvaluate {
     publishing {
         publications {
-            // Creates a Maven publication called "release".
-            release(MavenPublication) {
-                // Applies the component for the release build variant.
-                from components.release
-
-                // You can then customize attributes of the publication as shown below.
+            create("release", MavenPublication) {
                 groupId = 'com.gitee.zhouzhuo0810'
                 artifactId = 'MagpieX'
                 version = '2.4.6'
+
+                // 指定 release AAR 文件
+                artifact("$buildDir/outputs/aar/magpiex-release.aar")
             }
         }
     }
 }
 
-
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     //appcompat
-    api 'androidx.appcompat:appcompat:1.5.1'
+//    api 'androidx.appcompat:appcompat:1.5.1'
+    api 'androidx.appcompat:appcompat:1.7.1'
     //RecyclerView
-    api 'androidx.recyclerview:recyclerview:1.2.1'
+    api 'androidx.recyclerview:recyclerview:1.4.0'
     //Material Design
-    api 'com.google.android.material:material:1.5.0'
+    api 'com.google.android.material:material:1.13.0'
     //EventBus
     api 'org.greenrobot:eventbus:3.2.0'
     //Glide
@@ -81,7 +79,9 @@ dependencies {
     //ToastUtils
     api 'com.github.getActivity:ToastUtils:11.2'
     //ConstraintLayout
-    api 'androidx.constraintlayout:constraintlayout:2.1.4'
-    //XXPermissions
-    api 'com.github.getActivity:XXPermissions:18.5'
+    api 'androidx.constraintlayout:constraintlayout:2.2.1'
+    // 设备兼容框架：https://github.com/getActivity/DeviceCompat
+    implementation 'com.github.getActivity:DeviceCompat:2.3'
+    // 权限请求框架：https://github.com/getActivity/XXPermissions
+    implementation 'com.github.getActivity:XXPermissions:28.0'
 }
