@@ -17,6 +17,10 @@ android {
         }
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
     lintOptions {
         checkReleaseBuilds false
         abortOnError false

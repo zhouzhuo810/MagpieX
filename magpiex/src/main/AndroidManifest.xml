@@ -1,11 +1,10 @@
-<manifest package="me.zhouzhuo810.magpiex"
-          xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools">
 
     <application
         tools:targetApi="p">
         <activity
-            android:name=".ui.act.CopyUrlActivity"
+            android:name="me.zhouzhuo810.magpiex.ui.act.CopyUrlActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:launchMode="standard"
             android:screenOrientation="behind"
