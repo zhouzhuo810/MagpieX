@@ -3,7 +3,7 @@ apply plugin: 'maven-publish'
 
 
 android {
-    compileSdkVersion 34
+    compileSdkVersion 35
 
     defaultConfig {
         minSdkVersion 17
