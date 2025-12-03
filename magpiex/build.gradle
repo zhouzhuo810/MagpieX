@@ -1,5 +1,5 @@
 apply plugin: 'com.android.library'
-//apply plugin: 'maven-publish'
+apply plugin: 'maven-publish'
 
 
 android {
@@ -30,21 +30,20 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 }
-//
-//afterEvaluate {
-//    publishing {
-//        publications {
-//            create("release", MavenPublication) {
-//                groupId = 'com.gitee.zhouzhuo0810'
-//                artifactId = 'MagpieX'
-//                version = '2.4.6'
-//
-//                // 指定 release AAR 文件
-//                artifact("$buildDir/outputs/aar/magpiex-release.aar")
-//            }
-//        }
-//    }
-//}
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = 'com.gitee.zhouzhuo0810'
+            artifactId = 'MagpieX'
+            version = '2.4.7'
+
+            afterEvaluate {
+                from components.release
+            }
+        }
+    }
+}
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
