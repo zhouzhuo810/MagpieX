@@ -10,7 +10,7 @@ android {
         targetSdkVersion 33
         versionCode 68
         versionName "7.7"
-        namespace "me.zhouzhuo810.magpix"
+        namespace "me.zhouzhuo810.magpiex"
     }
 
     buildTypes {
