@@ -1,13 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 32
+    compileSdkVersion 34
     defaultConfig {
         applicationId "me.zhouzhuo810.magpiexdemo"
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 1
         versionName "1.0"
+        namespace "me.zhouzhuo810.magpiexdemo"
     }
     buildTypes {
         release {

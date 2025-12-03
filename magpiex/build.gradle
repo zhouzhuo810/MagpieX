@@ -1,5 +1,5 @@
 apply plugin: 'com.android.library'
-apply plugin: 'maven-publish'
+//apply plugin: 'maven-publish'
 
 
 android {
@@ -10,6 +10,7 @@ android {
         targetSdkVersion 33
         versionCode 67
         versionName "7.6"
+        namespace "me.zhouzhuo810.magpix"
     }
 
     buildTypes {
@@ -29,24 +30,24 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 }
-
-afterEvaluate {
-    publishing {
-        publications {
-            create("release", MavenPublication) {
-                groupId = 'com.gitee.zhouzhuo0810'
-                artifactId = 'MagpieX'
-                version = '2.4.6'
-
-                // 指定 release AAR 文件
-                artifact("$buildDir/outputs/aar/magpiex-release.aar")
-            }
-        }
-    }
-}
+//
+//afterEvaluate {
+//    publishing {
+//        publications {
+//            create("release", MavenPublication) {
+//                groupId = 'com.gitee.zhouzhuo0810'
+//                artifactId = 'MagpieX'
+//                version = '2.4.6'
+//
+//                // 指定 release AAR 文件
+//                artifact("$buildDir/outputs/aar/magpiex-release.aar")
+//            }
+//        }
+//    }
+//}
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
     //appcompat
 //    api 'androidx.appcompat:appcompat:1.5.1'
     api 'androidx.appcompat:appcompat:1.7.1'
