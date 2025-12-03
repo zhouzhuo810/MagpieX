@@ -1,3 +1,6 @@
+> 2.4.7
+- 升级AndroidX库；
+
 > 2.4.6
 - Indicator 支持 tabPaddingVertical；
 
