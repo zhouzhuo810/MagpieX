@@ -8,8 +8,8 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 33
-        versionCode 67
-        versionName "7.6"
+        versionCode 68
+        versionName "7.7"
         namespace "me.zhouzhuo810.magpix"
     }
 
@@ -49,7 +49,6 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
     //appcompat
-//    api 'androidx.appcompat:appcompat:1.5.1'
     api 'androidx.appcompat:appcompat:1.7.1'
     //RecyclerView
     api 'androidx.recyclerview:recyclerview:1.4.0'

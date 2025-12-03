@@ -32,12 +32,11 @@ allprojects {
 如果添加上述依赖，则会自动依赖如下第三方库:
 
 ```
-    //appcompat
-    api 'androidx.appcompat:appcompat:1.3.1'
+    api 'androidx.appcompat:appcompat:1.7.1'
     //RecyclerView
-    api 'androidx.recyclerview:recyclerview:1.2.0'
+    api 'androidx.recyclerview:recyclerview:1.4.0'
     //Material Design
-    api 'com.google.android.material:material:1.3.0'
+    api 'com.google.android.material:material:1.13.0'
     //EventBus
     api 'org.greenrobot:eventbus:3.2.0'
     //Glide
@@ -58,13 +57,16 @@ allprojects {
     //OkHttp打印请求数据
     api 'com.squareup.okhttp3:logging-interceptor:3.12.12'
     //OkHttp进度监听 ProgressManager
-    api 'me.jessyan:progressmanager:1.5.0'
+//    api 'me.jessyan:progressmanager:1.5.0'
+    api 'com.github.JessYanCoding:ProgressManager:v1.5.0'
     //ToastUtils
-    api 'com.github.getActivity:ToastUtils:10.0'
+    api 'com.github.getActivity:ToastUtils:11.2'
     //ConstraintLayout
     api 'androidx.constraintlayout:constraintlayout:2.2.1'
-    //XXPermissions
-    api 'com.github.getActivity:XXPermissions:16.0'
+    // 设备兼容框架：https://github.com/getActivity/DeviceCompat
+    implementation 'com.github.getActivity:DeviceCompat:2.3'
+    // 权限请求框架：https://github.com/getActivity/XXPermissions
+    implementation 'com.github.getActivity:XXPermissions:28.0'
 ```
 
 需要更新三方库从这里搜索：
