@@ -32,6 +32,20 @@ android {
 
 }
 
+//publishing {
+//    publications {
+//        release(MavenPublication) {
+//            groupId = 'com.gitee.zhouzhuo0810'
+//            artifactId = 'MagpieX'
+//            version = '2.4.7'
+//
+//            afterEvaluate {
+//                from components.release
+//            }
+//        }
+//    }
+//}
+
 publishing {
     publications {
         release(MavenPublication) {
@@ -40,11 +54,15 @@ publishing {
             version = '2.4.7'
 
             afterEvaluate {
-                from components.release
+                def releaseVariant = components.findByName("release")
+                if (releaseVariant != null) {
+                    from releaseVariant
+                }
             }
         }
     }
 }
+
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
