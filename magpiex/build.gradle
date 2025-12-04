@@ -8,9 +8,15 @@ android {
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 33
-        versionCode 68
-        versionName "7.7"
+        versionCode 69
+        versionName "7.8"
         namespace "me.zhouzhuo810.magpiex"
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
     }
 
     buildTypes {
@@ -53,7 +59,7 @@ publishing {
         release(MavenPublication) {
             groupId = 'com.gitee.zhouzhuo0810'
             artifactId = 'MagpieX'
-            version = '2.4.7'
+            version = '2.4.8'
 
             afterEvaluate {
                 def releaseVariant = components.findByName("release")
