@@ -11,13 +11,15 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.RequestOptions;
 import com.hjq.permissions.OnPermissionCallback;
-import com.hjq.permissions.Permission;
 import com.hjq.permissions.XXPermissions;
+import com.hjq.permissions.permission.PermissionLists;
+import com.hjq.permissions.permission.base.IPermission;
 
 import java.io.File;
 import java.io.InputStream;
 import java.util.List;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observer;
@@ -50,11 +52,20 @@ public class DownloadActivity extends BaseActivity {
     
     public void downloadStart(View v) {
         XXPermissions.with(this)
-            .permission(Permission.MANAGE_EXTERNAL_STORAGE)
+            .permission(PermissionLists.getManageExternalStoragePermission())
             .request(new OnPermissionCallback() {
                 @Override
-                public void onGranted(List<String> permissions, boolean all) {
-                    startDownload();
+                public void onResult(@NonNull List<IPermission> grantedList, @NonNull List<IPermission> deniedList) {
+                    boolean allGranted = deniedList.isEmpty();
+                    if (allGranted) {
+                        startDownload();
+                    } else {
+                        // 判断请求失败的权限是否被用户勾选了不再询问的选项
+                        boolean doNotAskAgain = XXPermissions.isDoNotAskAgainPermissions(DownloadActivity.this, deniedList);
+                        if (doNotAskAgain) {
+                            // 这里弹窗说明，并进入设置。
+                        }
+                    }
                 }
             });
     }

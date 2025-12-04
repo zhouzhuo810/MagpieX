@@ -11,8 +11,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.hjq.permissions.OnPermissionCallback;
-import com.hjq.permissions.Permission;
 import com.hjq.permissions.XXPermissions;
+import com.hjq.permissions.permission.PermissionLists;
+import com.hjq.permissions.permission.base.IPermission;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -232,11 +233,11 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 break;
             case R.id.btn_choose_file:
                 XXPermissions.with(MainActivity.this)
-                    .permission(Permission.MANAGE_EXTERNAL_STORAGE)
+                    .permission(PermissionLists.getManageExternalStoragePermission())
                     .request(new OnPermissionCallback() {
                         @Override
-                        public void onGranted(@NonNull List<String> permissions, boolean allGranted) {
-                            if (allGranted) {
+                        public void onResult(@NonNull List<IPermission> grantedList, @NonNull List<IPermission> deniedList) {
+                            if (deniedList.isEmpty()) {
                                 if (mChooser == null) {
                                     mChooser = new FileChooser(MainActivity.this);
                                 }

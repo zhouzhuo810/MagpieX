@@ -111,8 +111,4 @@ public class PagerActivity extends BaseActivity {
         indicator.updateText(event.getIndex(), "修改" + event.getIndex());
     }
     
-    @Override
-    public void onBackPressed() {
-        //super.onBackPressed();
-    }
 }

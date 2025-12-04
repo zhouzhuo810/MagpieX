@@ -37,6 +37,7 @@ public class TestFragmentOne extends BaseFragment {
     
     @Override
     public void lazyLoadData() {
+        super.lazyLoadData();
         tvTab.setText("i'm new one" + System.currentTimeMillis());
         //        new Handler().postDelayed(new Runnable() {
         //            @Override

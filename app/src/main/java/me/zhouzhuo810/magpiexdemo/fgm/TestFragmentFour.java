@@ -32,6 +32,7 @@ public class TestFragmentFour extends BaseFragment {
 
     @Override
     public void lazyLoadData() {
+        super.lazyLoadData();
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
