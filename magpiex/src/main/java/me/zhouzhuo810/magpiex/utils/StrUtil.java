@@ -22,7 +22,18 @@ public class StrUtil {
      * @return 是／否
      */
     public static boolean isEmpty(String text) {
-        return text == null || text.length() == 0;
+        return text == null || text.isEmpty();
+    }
+    
+    
+    /**
+     * 是否为空或长度为0
+     *
+     * @param text string
+     * @return 是／否
+     */
+    public static boolean isNotEmpty(String text) {
+        return text != null && !text.isEmpty();
     }
     
     /**
@@ -35,6 +46,17 @@ public class StrUtil {
         return text == null;
     }
     
+    
+    /**
+     * 是否为空
+     *
+     * @param text string
+     * @return 是/否
+     */
+    public static boolean isNotNull(String text) {
+        return text != null;
+    }
+    
     /**
      * 是否长度为0
      *
@@ -42,7 +64,7 @@ public class StrUtil {
      * @return 是/否
      */
     public static boolean isSpace(@NonNull String text) {
-        return text.equals("");
+        return text.isEmpty();
     }
     
     /**
@@ -74,8 +96,9 @@ public class StrUtil {
     
     /**
      * 分割字符串
+     *
      * @param content 字符串
-     * @param split 分割符
+     * @param split   分割符
      * @return 分割后的字符串数组，可能为null
      */
     @Nullable
