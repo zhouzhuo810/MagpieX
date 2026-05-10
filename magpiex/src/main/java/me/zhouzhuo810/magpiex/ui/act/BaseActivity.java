@@ -947,6 +947,11 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
     }
     
     @Override
+    public void requestStoragePermission(BasePermissionListener listener) {
+        requestStoragePermission(null, listener);
+    }
+    
+    @Override
     public void requestStoragePermission(String denyHint, BasePermissionListener listener) {
         XXPermissions.with(this)
             .permission(PermissionLists.getManageExternalStoragePermission())
@@ -958,6 +963,9 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
                             listener.onResult(true);
                         }
                     } else {
+                        if (listener != null) {
+                            listener.onResult(false);
+                        }
                         if (!StrUtil.isEmpty(denyHint)) {
                             ToastUtil.showToast(denyHint);
                         }
