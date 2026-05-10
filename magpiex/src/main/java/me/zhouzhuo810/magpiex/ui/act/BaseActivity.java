@@ -968,4 +968,9 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
                 }
             });
     }
+    
+    @Override
+    public boolean hasStoragePermission() {
+        return XXPermissions.isGrantedPermission(this, PermissionLists.getManageExternalStoragePermission());
+    }
 }

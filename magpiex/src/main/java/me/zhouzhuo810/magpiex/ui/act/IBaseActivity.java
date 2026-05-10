@@ -338,4 +338,9 @@ public interface IBaseActivity {
      */
     void requestStoragePermission(String denyHint, BasePermissionListener listener);
     
+    /**
+     * 是否有存储权限（文件管理权限）
+     * @return 是/否
+     */
+    boolean hasStoragePermission();
 }
