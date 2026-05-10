@@ -17,6 +17,11 @@ import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 
+import com.hjq.permissions.OnPermissionCallback;
+import com.hjq.permissions.XXPermissions;
+import com.hjq.permissions.permission.PermissionLists;
+import com.hjq.permissions.permission.base.IPermission;
+
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
@@ -33,6 +38,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import me.zhouzhuo810.magpiex.R;
 import me.zhouzhuo810.magpiex.cons.Cons;
 import me.zhouzhuo810.magpiex.event.CloseAllActEvent;
+import me.zhouzhuo810.magpiex.interf.BasePermissionListener;
 import me.zhouzhuo810.magpiex.ui.dialog.BottomSheetDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.ListDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.LoadingDialog;
@@ -46,6 +52,8 @@ import me.zhouzhuo810.magpiex.utils.CollectionUtil;
 import me.zhouzhuo810.magpiex.utils.LanguageUtil;
 import me.zhouzhuo810.magpiex.utils.SimpleUtil;
 import me.zhouzhuo810.magpiex.utils.SpUtil;
+import me.zhouzhuo810.magpiex.utils.StrUtil;
+import me.zhouzhuo810.magpiex.utils.ToastUtil;
 import me.zhouzhuo810.magpiex.utils.thread.AsyncExecutor;
 
 /**
@@ -170,8 +178,8 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
      * 屏幕方向变化回调
      * 记得添加这个
      * {@code <activity
-     *     android:name=".YourActivity"
-     *     android:configChanges="orientation" />}
+     * android:name=".YourActivity"
+     * android:configChanges="orientation" />}
      *
      * @param orientation 新方向
      */
@@ -938,4 +946,26 @@ public abstract class BaseActivity extends AppCompatActivity implements IBaseAct
             & Configuration.UI_MODE_NIGHT_YES) != 0;
     }
     
+    @Override
+    public void requestStoragePermission(String denyHint, BasePermissionListener listener) {
+        XXPermissions.with(this)
+            .permission(PermissionLists.getManageExternalStoragePermission())
+            .request(new OnPermissionCallback() {
+                @Override
+                public void onResult(@NonNull List<IPermission> grantedList, @NonNull List<IPermission> deniedList) {
+                    if (deniedList.isEmpty()) {
+                        if (listener != null) {
+                            listener.onResult(true);
+                        }
+                    } else {
+                        if (!StrUtil.isEmpty(denyHint)) {
+                            ToastUtil.showToast(denyHint);
+                        }
+                        if (XXPermissions.isDoNotAskAgainPermissions(BaseActivity.this, deniedList)) {
+                            XXPermissions.startPermissionActivity(BaseActivity.this, deniedList);
+                        }
+                    }
+                }
+            });
+    }
 }

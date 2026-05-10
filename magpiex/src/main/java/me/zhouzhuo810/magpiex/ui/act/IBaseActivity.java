@@ -15,6 +15,7 @@ import java.util.List;
 import androidx.annotation.IdRes;
 import androidx.annotation.Nullable;
 import io.reactivex.rxjava3.disposables.Disposable;
+import me.zhouzhuo810.magpiex.interf.BasePermissionListener;
 import me.zhouzhuo810.magpiex.ui.dialog.BottomSheetDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.ListDialog;
 import me.zhouzhuo810.magpiex.ui.dialog.OneBtnProgressDialog;
@@ -329,4 +330,12 @@ public interface IBaseActivity {
      * @param main 主线程 Runnable
      */
     void async(Runnable io, Runnable main);
+    
+    /**
+     * 请求存储权限（文件管理权限）
+     * @param denyHint 权限被拒提示文案
+     * @param listener 回调
+     */
+    void requestStoragePermission(String denyHint, BasePermissionListener listener);
+    
 }
