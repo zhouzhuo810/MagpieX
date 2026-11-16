@@ -137,7 +137,12 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         onRestoredInstanceState(savedInstanceState);
-        if (savedInstanceState != null) {
+        // 只有顶层 Fragment 才需要在这里恢复隐藏状态。
+        // 子 Fragment 的 isHidden() 在父 Fragment 隐藏时也会返回 true（androidx.fragment 1.1+），
+        // 如果用它在父 Fragment 隐藏时保存/恢复，会把“父 Fragment 隐藏”误判成子 Fragment 自身被 hide，
+        // 导致父 Fragment 恢复显示后，子 Fragment 仍然被单独 hide（例如 ViewPager 里的列表全部空白）。
+        // 子 Fragment 自身的隐藏状态由 FragmentManager 内部负责保存和恢复。
+        if (savedInstanceState != null && getParentFragment() == null) {
             boolean isSupportHidden = savedInstanceState.getBoolean(STATE_SAVE_IS_HIDDEN);
             if (getFragmentManager() != null) {
                 FragmentTransaction ft = getFragmentManager().beginTransaction();
@@ -154,7 +159,10 @@ public abstract class BaseFragment extends Fragment implements IBaseFragment, Vi
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_SAVE_IS_HIDDEN, isHidden());
+        // 子 Fragment 的隐藏状态交给 FragmentManager 自己保存。
+        // isHidden() 在父 Fragment 隐藏时也会返回 true，不能用来判断子 Fragment 自身是否被 hide，
+        // 否则父 Fragment 隐藏时会把所有子 Fragment 都错误地标记为“自身已隐藏”。
+        outState.putBoolean(STATE_SAVE_IS_HIDDEN, getParentFragment() == null && isHidden());
         outState.putBoolean(COMBINE_VIEW_PAGER, mCombineViewPager);
         outState.putStringArrayList(PRE_SHOW_CHILD_FRAGMENT_BY_HIDDEN, mPreShowChildFragmentByHidden);
         outState.putStringArrayList(PRE_SHOW_CHILD_FRAGMENT_BY_USER_VISIBLE_HINT, mPreShowChildFragmentByUserVisibleHint);
