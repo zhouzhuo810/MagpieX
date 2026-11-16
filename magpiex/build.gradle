@@ -59,7 +59,7 @@ publishing {
         release(MavenPublication) {
             groupId = 'com.gitee.zhouzhuo0810'
             artifactId = 'MagpieX'
-            version = '2.4.9'
+            version = '2.5.2'
 
             afterEvaluate {
                 def releaseVariant = components.findByName("release")
