@@ -260,14 +260,15 @@ public class LoadViewHelper extends AbsLoadViewHelper {
     
     private float calculateValueByWidth(float value, boolean isFontSize) {
         if (disableAdapt) {
-            return value;
+            // 屏幕适配已禁用：尺寸不缩放，但运行期字体倍数仍对文字大小生效
+            return isFontSize ? value * fontSize * fontScale : value;
         }
         if ("px".equals(unit)) {
-            return (isFontSize ? fontSize : 1f) * value * ((isLandscape() ? actualHeight : actualWidth) / (float) designWidth);
+            return (isFontSize ? fontSize * fontScale : 1f) * value * ((isLandscape() ? actualHeight : actualWidth) / (float) designWidth);
         } else if ("dp".equals(unit)) {
             int dip = px2dip(actualDensity, value);
             value = ((float) designDpi / 160) * dip;
-            return (isFontSize ? fontSize : 1f) * value * ((isLandscape() ? actualHeight : actualWidth) / (float) designWidth);
+            return (isFontSize ? fontSize * fontScale : 1f) * value * ((isLandscape() ? actualHeight : actualWidth) / (float) designWidth);
         }
         return 0;
     }
@@ -278,14 +279,15 @@ public class LoadViewHelper extends AbsLoadViewHelper {
     
     private float calculateValueByHeight(float value, boolean isFontSize) {
         if (disableAdapt) {
-            return value;
+            // 屏幕适配已禁用：尺寸不缩放，但运行期字体倍数仍对文字大小生效
+            return isFontSize ? value * fontSize * fontScale : value;
         }
         if ("px".equals(unit)) {
-            return (isFontSize ? fontSize : 1f) * value * ((isLandscape() ? actualWidth : actualHeight) / (float) designHeight);
+            return (isFontSize ? fontSize * fontScale : 1f) * value * ((isLandscape() ? actualWidth : actualHeight) / (float) designHeight);
         } else if ("dp".equals(unit)) {
             int dip = px2dip(actualDensity, value);
             value = ((float) designDpi / 160) * dip;
-            return (isFontSize ? fontSize : 1f) * value * ((isLandscape() ? actualWidth : actualHeight) / (float) designHeight);
+            return (isFontSize ? fontSize * fontScale : 1f) * value * ((isLandscape() ? actualWidth : actualHeight) / (float) designHeight);
         }
         return 0;
     }

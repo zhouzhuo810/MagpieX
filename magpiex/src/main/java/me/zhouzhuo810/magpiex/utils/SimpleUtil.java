@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.ArrayRes;
@@ -14,6 +15,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 import androidx.core.content.res.ResourcesCompat;
 import me.zhouzhuo810.magpiex.R;
+import me.zhouzhuo810.magpiex.utils.loadviewhelper.AbsLoadViewHelper;
 
 /**
  * 常用方法简化
@@ -36,6 +38,84 @@ public class SimpleUtil {
      */
     public static void resetScale(Context context) {
         ScreenAdapterUtil.getInstance().reset(context);
+    }
+
+    /**
+     * 设置运行期的全局字体缩放倍数（默认 1）。
+     * <p>
+     * 只影响 isFontSize = true 的换算（即 {@link #getScaledValue(int, boolean)}、
+     * {@link #getScaledValue(float, boolean)} 等）以及 {@link #scaleView(View)} 对文字大小的缩放，
+     * 不影响宽高、padding、margin 等尺寸。
+     * <p>
+     * 设置后，新生成并经过 scaleView 的 View 会直接按新倍数缩放；
+     * 已经缩放过的 View 可调用 {@link #rescaleFontSize(View, float)} 重新缩放。
+     *
+     * @param fontScale 字体缩放倍数，必须 &gt; 0，否则忽略
+     */
+    public static void setFontScale(float fontScale) {
+        AbsLoadViewHelper helper = ScreenAdapterUtil.getInstance();
+        if (helper == null) {
+            return;
+        }
+        helper.setFontScale(fontScale);
+    }
+
+    /**
+     * 获取运行期设置的全局字体缩放倍数
+     *
+     * @return 字体缩放倍数，默认 1
+     */
+    public static float getFontScale() {
+        AbsLoadViewHelper helper = ScreenAdapterUtil.getInstance();
+        return helper == null ? 1f : helper.getFontScale();
+    }
+
+    /**
+     * 按当前字体缩放倍数，重新缩放一个已经缩放过的 View 树中的文字大小。
+     * <p>
+     * 只调整已缩放过的 TextView 的 textSize（按 新倍数 / 旧倍数 等比缩放），
+     * 不改变宽高、padding、margin，也不会清除已缩放标记，因此可以重复调用。
+     *
+     * @param v        已经缩放过的 View（可以是 ViewGroup）
+     * @param oldScale 该 View 之前缩放时使用的字体倍数
+     */
+    public static void rescaleFontSize(View v, float oldScale) {
+        rescaleFontSize(v, oldScale, getFontScale());
+    }
+
+    /**
+     * 按指定的字体缩放倍数，重新缩放一个已经缩放过的 View 树中的文字大小。
+     *
+     * @param v        已经缩放过的 View（可以是 ViewGroup）
+     * @param oldScale 该 View 之前缩放时使用的字体倍数
+     * @param newScale 新的字体倍数
+     */
+    public static void rescaleFontSize(View v, float oldScale, float newScale) {
+        if (v == null || oldScale <= 0 || newScale <= 0 || oldScale == newScale) {
+            return;
+        }
+        AbsLoadViewHelper helper = ScreenAdapterUtil.getInstance();
+        if (helper == null) {
+            return;
+        }
+        float ratio = newScale / oldScale;
+        rescaleFontSizeInner(v, helper, ratio);
+    }
+
+    private static void rescaleFontSizeInner(View v, AbsLoadViewHelper helper, float ratio) {
+        if (v == null) {
+            return;
+        }
+        // 只处理被 scaleView 缩放过的 View，避免误改业务代码里手动设置过大小的文字
+        if (hasScaled(v)) {
+            helper.rescaleFontSize(v, ratio);
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                rescaleFontSizeInner(vg.getChildAt(i), helper, ratio);
+            }
+        }
     }
     
     /**
