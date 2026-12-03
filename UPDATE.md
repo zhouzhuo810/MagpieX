@@ -1,4 +1,4 @@
-> 2.5.3
+> 2.5.4
 - 新增运行期全局字体缩放倍数：SimpleUtil.setFontScale/getFontScale，只影响文字大小（isFontSize = true 的换算及 scaleView 的字号缩放），不影响宽高、padding、margin；
 - 新增 SimpleUtil.rescaleFontSize(View, oldScale)：对已缩放过的 View 树按新旧倍数比例重新设置文字大小，不重复缩放尺寸；
 - 屏幕适配禁用时（如平板 isScreenAdaptDisable 返回 true）字体缩放倍数同样生效：只缩放文字大小，宽高、padding、margin 等尺寸保持不变；
