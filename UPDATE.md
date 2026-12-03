@@ -1,3 +1,20 @@
+电脑本地发布：
+```agsl
+./gradlew :magpiex:publishReleasePublicationToMavenLocal --offline
+```
+
+项目使用：
+```agsl
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+        // 本地发布尚未推到远程仓库的 MagpieX 版本（如 2.5.3），远程发布后远程仓库优先
+        mavenLocal()
+    }
+}
+```
+
 > 2.5.4
 - 新增运行期全局字体缩放倍数：SimpleUtil.setFontScale/getFontScale，只影响文字大小（isFontSize = true 的换算及 scaleView 的字号缩放），不影响宽高、padding、margin；
 - 新增 SimpleUtil.rescaleFontSize(View, oldScale)：对已缩放过的 View 树按新旧倍数比例重新设置文字大小，不重复缩放尺寸；
